@@ -48,16 +48,18 @@ const attractions = db.prepare('SELECT * FROM attractions ORDER BY sort_order AS
 const reviews = db.prepare('SELECT * FROM reviews WHERE is_enabled = 1 ORDER BY display_order ASC, id ASC').all();
 const gallery = db.prepare('SELECT * FROM gallery_images WHERE is_visible = 1 ORDER BY sort_order ASC, id ASC').all();
 
+const bootstrapJson = JSON.stringify({ settings, villas, services, restaurants, attractions, reviews, gallery }, null, 2)
+  .replace(/"\/images\//g, `"${BASE_PATH}/images/`);
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 fs.writeFileSync(
   path.join(OUT, 'data', 'bootstrap.json'),
-  JSON.stringify({ settings, villas, services, restaurants, attractions, reviews, gallery }, null, 2)
+  bootstrapJson
 );
 
 // Prefix root-relative asset and page paths for GitHub Pages project subpath
 function rewritePaths(content) {
   return content
-    .replace(/(href|src|action)="\/(?!\/)/g, `$1="${BASE_PATH}/`)
+    .replace(/(href|src|action|poster)="\/(?!\/)/g, `$1="${BASE_PATH}/`)
     .replace(/import\s+'\/js\/site\.js'/g, `import '${BASE_PATH}/js/site.js'`)
     .replace(/from\s+'\/js\/site\.js'/g, `from '${BASE_PATH}/js/site.js'`)
     .replace(/\/images\/property\//g, `${BASE_PATH}/images/property/`);
