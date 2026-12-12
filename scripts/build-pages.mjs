@@ -61,8 +61,7 @@ function rewritePaths(content) {
   return content
     .replace(/(href|src|action|poster)="\/(?!\/)/g, `$1="${BASE_PATH}/`)
     .replace(/import\s+'\/js\/site\.js'/g, `import '${BASE_PATH}/js/site.js'`)
-    .replace(/from\s+'\/js\/site\.js'/g, `from '${BASE_PATH}/js/site.js'`)
-    .replace(/\/images\/property\//g, `${BASE_PATH}/images/property/`);
+    .replace(/from\s+'\/js\/site\.js'/g, `from '${BASE_PATH}/js/site.js'`);
 }
 
 function walkHtml(dir) {
