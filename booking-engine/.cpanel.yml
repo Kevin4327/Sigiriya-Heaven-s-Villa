@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/madebynexa/booking.madebynexa.com/
+    - /bin/cp -R app bootstrap config database public resources routes storage artisan composer.json package.json $DEPLOYPATH
+    - cd $DEPLOYPATH && composer install --no-dev --optimize-autoloader
+    - cd $DEPLOYPATH && php artisan migrate --force
+    - cd $DEPLOYPATH && php artisan config:cache && php artisan route:cache && php artisan view:cache

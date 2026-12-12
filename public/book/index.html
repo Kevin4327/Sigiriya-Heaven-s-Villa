@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Book Your Stay in Sigiriya | Sigiriya’s Heaven Villa</title>
+  <meta name="description" content="Book Villa 01 or Villa 02 directly at Sigiriya’s Heaven Villa. Select your dates, guest count, and optional cookery, safari, or dining requests.">
+  <link rel="canonical" href="https://sigiriyasheavenvilla.lk/book/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sigiriya’s Heaven Villa">
+  <meta property="og:title" content="Book Your Stay in Sigiriya | Sigiriya’s Heaven Villa">
+  <meta property="og:description" content="Submit a direct booking request for Villa 01 or Villa 02 at Sigiriya’s Heaven Villa, with optional cookery, safari, and meal requests.">
+  <meta property="og:url" content="https://sigiriyasheavenvilla.lk/book/">
+  <meta property="og:image" content="/images/canopy-bed-and-wardrobes-in-khan-pool-suite-at-amantaka-luxu-1920.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sigiriyasheavenvilla.lk/" },
+      { "@type": "ListItem", "position": 2, "name": "Book Your Stay", "item": "https://sigiriyasheavenvilla.lk/book/" }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="site-header site-header--overlay">
+    <div class="container nav-bar">
+      <a class="wordmark" href="/" aria-label="Sigiriya’s Heaven Villa home"><img class="brand-logo" src="/images/brand-logo.png" width="38" height="38" alt=""><span>Sigiriya’s Heaven</span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="nav-pill-shell" aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav" data-nav-menu>
+          <li><a class="nav-link" href="/">Home</a></li>
+          <li><a class="nav-link" href="/stay/">Stay</a></li>
+          <li><a class="nav-link" href="/experiences/">Experiences</a></li>
+          <li><a class="nav-link" href="/cabana/">Cabana</a></li>
+          <li><a class="nav-link" href="/dining/">Dining</a></li>
+          <li><a class="nav-link" href="/explore-sigiriya/">Explore</a></li>
+          <li><a class="nav-link" href="/gallery/">Gallery</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn--on-dark btn--sm" href="/book/" aria-current="page">Book Your Stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero__media">
+        <img src="/images/property/sigiriya-water-gardens.jpg" width="960" height="1280" fetchpriority="high" alt="Pathway through the royal gardens toward Sigiriya Rock Fortress">
+      </div>
+      <div class="page-hero__scrim" aria-hidden="true"></div>
+      <div class="container page-hero__content">
+        <h1>Book Your Stay</h1>
+        <p class="lead">Select your dates, choose Villa 01 or Villa 02, and include optional cookery, safari, or meal requests in one step.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="booking-confirmation" class="well" hidden>
+          <span class="tag">Request Received</span>
+          <h2 class="opens" style="margin-top: var(--space-md);">Booking Request Submitted</h2>
+          <p class="standfirst" style="margin-top: var(--space-md);">Your request is currently <strong>Pending Review (New Request)</strong>. It is not a confirmed reservation until the property team verifies availability and contacts you.</p>
+          <dl class="fact-list" id="confirmation-summary" style="margin-top: var(--space-lg);"></dl>
+          <div style="margin-top: var(--space-lg); display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <a class="btn btn--primary" href="/">Return Home</a>
+            <button class="btn btn--secondary" type="button" id="new-request-btn">Submit Another Request</button>
+          </div>
+        </div>
+
+        <form id="booking-form" class="booking-layout" novalidate>
+          <div class="booking-layout__main">
+            <div id="form-error-banner" class="status-banner status-banner--error" hidden role="alert" style="margin-bottom: var(--space-lg);"></div>
+
+            <fieldset style="border: 0; padding: 0; margin: 0 0 var(--space-2xl);">
+              <legend class="opens" style="width: 100%; font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); margin-bottom: var(--space-md);">1. Select Dates</legend>
+              <div class="grid-2">
+                <div class="field">
+                  <label class="field-label" for="check-in">Check-in date</label>
+                  <input class="input" id="check-in" name="check_in" type="date" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="check-out">Check-out date</label>
+                  <input class="input" id="check-out" name="check_out" type="date" required>
+                </div>
+              </div>
+              <p class="photo-caption" id="date-status">Select dates to check live villa availability.</p>
+            </fieldset>
+
+            <fieldset style="border: 0; padding: 0; margin: 0 0 var(--space-2xl);">
+              <legend class="opens" style="width: 100%; font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); margin-bottom: var(--space-md);">2. Select Guests</legend>
+              <div class="grid-3">
+                <div class="field">
+                  <label class="field-label" for="adults">Adults</label>
+                  <input class="input" id="adults" name="adults" type="number" min="1" max="12" value="2" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="children">Children</label>
+                  <input class="input" id="children" name="children" type="number" min="0" max="10" value="0">
+                </div>
+                <div class="field" id="child-ages-wrap" hidden>
+                  <label class="field-label" for="child-ages">Child ages</label>
+                  <input class="input" id="child-ages" name="child_ages" type="text" placeholder="e.g. 6, 9">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset style="border: 0; padding: 0; margin: 0 0 var(--space-2xl);">
+              <legend class="opens" style="width: 100%; font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); margin-bottom: var(--space-md);">3. Select a Villa</legend>
+              <div class="grid-2" id="villa-options"></div>
+            </fieldset>
+
+            <fieldset style="border: 0; padding: 0; margin: 0 0 var(--space-2xl);">
+              <legend class="opens" style="width: 100%; font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); margin-bottom: var(--space-md);">4. Optional Services &amp; Dining Requests</legend>
+              <p style="margin-bottom: var(--space-md);">All add-ons are submitted as requests. Availability and pricing are confirmed by the property.</p>
+              <div id="service-options" style="display: grid; gap: var(--space-md);"></div>
+              <div class="field" style="margin-top: var(--space-md);">
+                <label class="field-label" for="restaurant-select">Preferred restaurant (optional request)</label>
+                <select class="select" id="restaurant-select" name="restaurant_id">
+                  <option value="">No restaurant preference</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <fieldset style="border: 0; padding: 0; margin: 0 0 var(--space-xl);">
+              <legend class="opens" style="width: 100%; font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); margin-bottom: var(--space-md);">5. Guest Details</legend>
+              <div class="grid-2">
+                <div class="field">
+                  <label class="field-label" for="guest-name">Full name</label>
+                  <input class="input" id="guest-name" name="guest_name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="guest-email">Email address</label>
+                  <input class="input" id="guest-email" name="guest_email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="guest-phone">Contact number (with country code)</label>
+                  <input class="input" id="guest-phone" name="guest_phone" type="tel" autocomplete="tel" placeholder="+94 76 000 0000" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="guest-country">Country of residence (optional)</label>
+                  <input class="input" id="guest-country" name="guest_country" type="text" autocomplete="country-name">
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label class="field-label" for="estimated-arrival">Estimated arrival time (optional)</label>
+                  <input class="input" id="estimated-arrival" name="estimated_arrival" type="text" placeholder="e.g. 14:00">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="dietary">Dietary requirements / allergies</label>
+                  <input class="input" id="dietary" name="dietary_requirements" type="text" placeholder="Vegetarian, allergies, etc.">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="special-requests">Special requests or notes</label>
+                <textarea class="textarea" id="special-requests" name="special_requests"></textarea>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="well booking-layout__summary" aria-label="Booking summary">
+            <h2 style="font-size: var(--text-title);">6. Review Summary</h2>
+            <dl class="fact-list" id="review-summary" style="margin-top: var(--space-md);">
+              <dt>Villa</dt><dd id="sum-villa">Not selected</dd>
+              <dt>Dates</dt><dd id="sum-dates">Select check-in and check-out</dd>
+              <dt>Guests</dt><dd id="sum-guests">2 adults</dd>
+              <dt>Requested services</dt><dd id="sum-services">None</dd>
+              <dt>Pricing</dt><dd id="sum-price">Confirmed by property on review</dd>
+            </dl>
+            <p class="photo-caption" style="margin-top: var(--space-md);">No online payment is collected on this form. Submitting creates a booking request pending host confirmation.</p>
+            <button class="btn btn--primary" type="submit" id="submit-booking-btn" style="width: 100%; margin-top: var(--space-lg);">Submit Booking Request</button>
+          </aside>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h2 class="footer-top__title">Ready for a quiet stay in Sigiriya?</h2>
+        </div>
+        <div class="footer-top__actions">
+          <a class="btn btn--on-dark" href="/book/">Book Your Stay</a>
+          <a class="btn btn--secondary-on-dark" href="tel:+94769167308">Call +94 76 916 7308</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <p class="wordmark"><img class="brand-logo brand-logo--footer" src="/images/brand-logo.png" width="52" height="52" alt="Sigiri Heaven Villa logo"><span>Sigiriya’s Heaven Villa</span></p>
+          <p style="margin-top: var(--space-sm); color: var(--color-paper-2); max-width: 34ch;">Two private villas in Kalapuraya with Sri Lankan cookery demonstrations, safari arrangements, and an outdoor garden cabana.</p>
+        </div>
+        <div>
+          <p class="footer-heading">The Property</p>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/stay/">Our Two Villas</a></li>
+            <li><a href="/experiences/">Experiences</a></li>
+            <li><a href="/cabana/">Outdoor Cabana</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Explore &amp; Book</p>
+          <ul class="footer-links">
+            <li><a href="/dining/">Dining &amp; Meals</a></li>
+            <li><a href="/explore-sigiriya/">Explore Sigiriya</a></li>
+            <li><a href="/gallery/">Photo Gallery</a></li>
+            <li><a href="/book/">Book Your Stay</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Visit &amp; Contact</p>
+          <ul class="footer-links">
+            <li>106/A Kalapuraya, Sigiriya, Sri Lanka</li>
+            <li><a href="tel:+94769167308">+94 76 916 7308</a></li>
+            <li><a href="https://www.google.com/maps/place/Sigiriya%E2%80%99s+Heaven+Villa/" target="_blank" rel="noopener noreferrer">Google Maps Directions</a></li>
+            <li><a href="/admin/">Owner Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-colophon">
+        <span>Sigiriya’s Heaven Villa · Kalapuraya, Sigiriya</span>
+        <span>Direct Villa Reservations &amp; Local Experiences</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import '/js/site.js';
+    import { fetchBootstrap, escapeHtml } from '/js/site.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const preselectedVillaSlug = params.get('villa');
+    const preselectedServiceSlug = params.get('service');
+    const preselectedCheckIn = params.get('check_in');
+    const preselectedCheckOut = params.get('check_out');
+
+    let state = {
+      villas: [],
+      services: [],
+      restaurants: [],
+      availabilityMap: new Map(),
+      selectedVillaId: null,
+      selectedServices: new Map()
+    };
+
+    const form = document.getElementById('booking-form');
+    const checkInInput = document.getElementById('check-in');
+    const checkOutInput = document.getElementById('check-out');
+    const adultsInput = document.getElementById('adults');
+    const childrenInput = document.getElementById('children');
+    const childAgesWrap = document.getElementById('child-ages-wrap');
+    const dateStatus = document.getElementById('date-status');
+    const errorBanner = document.getElementById('form-error-banner');
+
+    const today = new Date().toISOString().slice(0, 10);
+    checkInInput.min = today;
+    checkOutInput.min = today;
+
+    function updateSummary() {
+      const villa = state.villas.find((v) => v.id === state.selectedVillaId);
+      document.getElementById('sum-villa').textContent = villa ? villa.name : 'Not selected';
+
+      const ci = checkInInput.value;
+      const co = checkOutInput.value;
+      let nights = 0;
+      if (ci && co && co > ci) {
+        nights = Math.round((new Date(co) - new Date(ci)) / 86400000);
+        document.getElementById('sum-dates').textContent = `${ci} to ${co} (${nights} night${nights === 1 ? '' : 's'})`;
+      } else {
+        document.getElementById('sum-dates').textContent = 'Select valid check-in and check-out';
+      }
+
+      const a = Number(adultsInput.value || 0);
+      const c = Number(childrenInput.value || 0);
+      document.getElementById('sum-guests').textContent = `${a} adult${a === 1 ? '' : 's'}${c > 0 ? `, ${c} child${c === 1 ? '' : 'ren'}` : ''}`;
+
+      const chosen = [...state.selectedServices.values()].map((s) => s.name);
+      const restSelect = document.getElementById('restaurant-select');
+      if (restSelect.value) {
+        chosen.push(restSelect.options[restSelect.selectedIndex].text);
+      }
+      document.getElementById('sum-services').textContent = chosen.length ? chosen.join(', ') : 'None';
+
+      if (villa && villa.nightly_rate !== null && nights > 0 && chosen.length === 0) {
+        document.getElementById('sum-price').textContent = `${villa.currency} ${(villa.nightly_rate * nights).toFixed(2)} (room only)`;
+      } else if (villa && villa.nightly_rate !== null && nights > 0) {
+        document.getElementById('sum-price').textContent = `${villa.currency} ${(villa.nightly_rate * nights).toFixed(2)} + unpriced requests`;
+      } else {
+        document.getElementById('sum-price').textContent = 'Confirmed by property on review';
+      }
+    }
+
+    function renderVillas() {
+      const container = document.getElementById('villa-options');
+      container.innerHTML = state.villas.map((v) => {
+        const availInfo = state.availabilityMap.get(v.id);
+        const isUnavailable = availInfo && !availInfo.available;
+        const isSelected = state.selectedVillaId === v.id;
+        const img = (v.images && v.images[0]) || {};
+        return `
+          <label class="well" style="display: block; cursor: ${isUnavailable ? 'not-allowed' : 'pointer'}; border: 2px solid ${isSelected ? 'var(--color-accent)' : 'var(--color-rule-2)'}; opacity: ${isUnavailable ? '0.6' : '1'};">
+            <input type="radio" name="villa_id" value="${v.id}" ${isSelected ? 'checked' : ''} ${isUnavailable ? 'disabled' : ''} class="visually-hidden">
+            <div class="photo-frame" style="margin-bottom: var(--space-md);">
+              <img src="${escapeHtml(img.image_url || '/images/canopy-bed-and-wardrobes-in-khan-pool-suite-at-amantaka-luxu-1920.jpg')}" width="1920" height="1280" alt="${escapeHtml(v.name)}">
+            </div>
+            <strong>${escapeHtml(v.name)}</strong>
+            <p class="photo-caption">${v.max_occupancy ? `Up to ${v.max_occupancy} guests` : 'Occupancy confirmed on enquiry'}</p>
+            <p class="photo-caption" style="color: ${isUnavailable ? 'var(--color-error)' : 'var(--color-ink)'}; margin-top: var(--space-xs);">
+              ${availInfo ? (availInfo.available ? 'Available for selected dates' : escapeHtml(availInfo.reason)) : 'Select dates to verify availability'}
+            </p>
+          </label>
+        `;
+      }).join('');
+
+      container.querySelectorAll('input[name="villa_id"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          state.selectedVillaId = Number(radio.value);
+          renderVillas();
+          updateSummary();
+        });
+      });
+    }
+
+    function renderServices() {
+      const container = document.getElementById('service-options');
+      container.innerHTML = state.services.map((s) => {
+        const checked = state.selectedServices.has(s.id);
+        const sel = state.selectedServices.get(s.id) || {};
+        return `
+          <div class="well" style="padding: var(--space-md);">
+            <label style="display: flex; align-items: start; gap: var(--space-sm); cursor: pointer;">
+              <input type="checkbox" data-svc-id="${s.id}" ${checked ? 'checked' : ''} style="margin-top: 4px; width: 20px; height: 20px;">
+              <span>
+                <strong>${escapeHtml(s.name)}</strong> (${s.is_price_confirmed && s.price !== null ? `${s.price}` : 'Request — price confirmed by property'})
+                <span class="photo-caption" style="display: block;">${escapeHtml(s.description)}</span>
+              </span>
+            </label>
+            <div data-svc-details="${s.id}" ${checked ? '' : 'hidden'} style="margin-top: var(--space-md); display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-sm);">
+              <input class="input" type="date" data-svc-date="${s.id}" value="${escapeHtml(sel.preferredDate || '')}" aria-label="Preferred date for ${escapeHtml(s.name)}">
+              <input class="input" type="number" min="1" max="20" placeholder="Guests" data-svc-guests="${s.id}" value="${escapeHtml(sel.participants || '')}" aria-label="Number of guests for ${escapeHtml(s.name)}">
+              <input class="input" type="text" placeholder="Notes / preferences" data-svc-notes="${s.id}" value="${escapeHtml(sel.notes || '')}" aria-label="Notes for ${escapeHtml(s.name)}">
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('input[data-svc-id]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const id = Number(cb.dataset.svcId);
+          const svc = state.services.find((x) => x.id === id);
+          const details = container.querySelector(`[data-svc-details="${id}"]`);
+          if (cb.checked) {
+            state.selectedServices.set(id, { serviceId: id, name: svc.name, preferredDate: '', participants: '', notes: '' });
+            details.hidden = false;
+          } else {
+            state.selectedServices.delete(id);
+            details.hidden = true;
+          }
+          updateSummary();
+        });
+      });
+
+      container.querySelectorAll('[data-svc-date], [data-svc-guests], [data-svc-notes]').forEach((input) => {
+        input.addEventListener('input', () => {
+          const id = Number(input.dataset.svcDate || input.dataset.svcGuests || input.dataset.svcNotes);
+          const entry = state.selectedServices.get(id);
+          if (!entry) return;
+          if (input.dataset.svcDate) entry.preferredDate = input.value;
+          if (input.dataset.svcGuests) entry.participants = input.value;
+          if (input.dataset.svcNotes) entry.notes = input.value;
+        });
+      });
+    }
+
+    async function checkAvailability() {
+      const ci = checkInInput.value;
+      const co = checkOutInput.value;
+      updateSummary();
+      if (!ci || !co || co <= ci) {
+        dateStatus.textContent = ci && co && co <= ci ? 'Check-out date must be after check-in date.' : 'Select dates to check live villa availability.';
+        return;
+      }
+      try {
+        const res = await fetch(`/api/public/availability?check_in=${encodeURIComponent(ci)}&check_out=${encodeURIComponent(co)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          dateStatus.textContent = data.error || 'Unable to verify dates.';
+          return;
+        }
+        state.availabilityMap = new Map(data.villas.map((v) => [v.villa_id, v]));
+        const selectedAvail = state.availabilityMap.get(state.selectedVillaId);
+        if (selectedAvail && !selectedAvail.available) {
+          const fallback = data.villas.find((v) => v.available);
+          state.selectedVillaId = fallback ? fallback.villa_id : null;
+        }
+        dateStatus.textContent = `Availability checked for ${data.nights} night(s).`;
+        renderVillas();
+        updateSummary();
+      } catch {
+        dateStatus.textContent = 'Unable to reach availability service.';
+      }
+    }
+
+    checkInInput.addEventListener('change', () => {
+      if (checkInInput.value) checkOutInput.min = checkInInput.value;
+      checkAvailability();
+    });
+    checkOutInput.addEventListener('change', checkAvailability);
+    adultsInput.addEventListener('input', updateSummary);
+    childrenInput.addEventListener('input', () => {
+      childAgesWrap.hidden = Number(childrenInput.value || 0) <= 0;
+      updateSummary();
+    });
+    document.getElementById('restaurant-select').addEventListener('change', updateSummary);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBanner.hidden = true;
+
+      if (!state.selectedVillaId) {
+        errorBanner.textContent = 'Please select an available villa.';
+        errorBanner.hidden = false;
+        return;
+      }
+
+      const payload = {
+        villa_id: state.selectedVillaId,
+        check_in: checkInInput.value,
+        check_out: checkOutInput.value,
+        adults: Number(adultsInput.value),
+        children: Number(childrenInput.value || 0),
+        child_ages: document.getElementById('child-ages').value,
+        guest_name: document.getElementById('guest-name').value,
+        guest_email: document.getElementById('guest-email').value,
+        guest_phone: document.getElementById('guest-phone').value,
+        guest_country: document.getElementById('guest-country').value,
+        estimated_arrival: document.getElementById('estimated-arrival').value,
+        dietary_requirements: document.getElementById('dietary').value,
+        special_requests: document.getElementById('special-requests').value,
+        restaurant_id: document.getElementById('restaurant-select').value || null,
+        services: [...state.selectedServices.values()]
+      };
+
+      const btn = document.getElementById('submit-booking-btn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting Request…';
+
+      try {
+        const res = await fetch('/api/public/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errorBanner.textContent = data.error || 'Please check your booking details and try again.';
+          errorBanner.hidden = false;
+          errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const b = data.booking;
+        form.hidden = true;
+        const conf = document.getElementById('booking-confirmation');
+        conf.hidden = false;
+        document.getElementById('confirmation-summary').innerHTML = `
+          <dt>Booking reference</dt><dd><strong>${escapeHtml(b.reference)}</strong></dd>
+          <dt>Status</dt><dd>${escapeHtml(b.status)} (Pending confirmation by property)</dd>
+          <dt>Villa</dt><dd>${escapeHtml(b.villa_name)}</dd>
+          <dt>Dates</dt><dd>${escapeHtml(b.check_in)} to ${escapeHtml(b.check_out)} (${b.nights} night(s))</dd>
+          <dt>Guest</dt><dd>${escapeHtml(b.guest_name)} (${escapeHtml(b.guest_email)})</dd>
+          <dt>Requested add-ons</dt><dd>${b.services && b.services.length ? b.services.map((s) => escapeHtml(s.service_name)).join(', ') : 'None'}</dd>
+        `;
+      } catch {
+        errorBanner.textContent = 'Network error while submitting your booking request.';
+        errorBanner.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Booking Request';
+      }
+    });
+
+    document.getElementById('new-request-btn').addEventListener('click', () => {
+      document.getElementById('booking-confirmation').hidden = true;
+      form.hidden = false;
+      form.reset();
+      checkAvailability();
+    });
+
+    fetchBootstrap().then(({ villas, services, restaurants }) => {
+      state.villas = villas || [];
+      state.services = services || [];
+      state.restaurants = restaurants || [];
+
+      if (preselectedVillaSlug) {
+        const match = state.villas.find((v) => v.slug === preselectedVillaSlug);
+        if (match) state.selectedVillaId = match.id;
+      } else if (state.villas[0]) {
+        state.selectedVillaId = state.villas[0].id;
+      }
+
+      if (preselectedServiceSlug) {
+        const svc = state.services.find((s) => s.slug === preselectedServiceSlug);
+        if (svc) {
+          state.selectedServices.set(svc.id, { serviceId: svc.id, name: svc.name, preferredDate: '', participants: '', notes: '' });
+        }
+      }
+
+      const restSelect = document.getElementById('restaurant-select');
+      for (const r of state.restaurants) {
+        const opt = document.createElement('option');
+        opt.value = r.id;
+        opt.textContent = r.name;
+        restSelect.appendChild(opt);
+      }
+
+      renderVillas();
+      renderServices();
+      if (preselectedCheckIn) checkInInput.value = preselectedCheckIn;
+      if (preselectedCheckOut) checkOutInput.value = preselectedCheckOut;
+      if (preselectedCheckIn && preselectedCheckOut) {
+        checkAvailability();
+      } else {
+        updateSummary();
+      }
+    });
+  </script>
+</body>
+</html>

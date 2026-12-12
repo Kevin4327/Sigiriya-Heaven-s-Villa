@@ -1,0 +1,296 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+/* Design tokens: one primary (indigo), neutral slate, system font stack for speed. */
+@theme {
+    --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 ease-out active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-1 disabled:opacity-50;
+}
+@utility btn-primary {
+    @apply btn bg-slate-900 text-white hover:bg-slate-800;
+}
+@utility btn-secondary {
+    @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-100;
+}
+@utility btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+@utility btn-success {
+    @apply btn bg-emerald-600 text-white hover:bg-emerald-700;
+}
+@utility btn-sm {
+    @apply px-2.5 py-1.5 text-xs;
+}
+@utility input {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-500 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500;
+}
+@utility label {
+    @apply mb-1 block text-xs font-medium text-slate-600;
+}
+@utility card {
+    @apply rounded-xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05)];
+}
+@utility card-title {
+    @apply border-b border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900;
+}
+@utility badge {
+    @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium;
+}
+@utility th {
+    @apply px-4 py-2.5 text-left text-xs font-medium text-slate-500;
+}
+@utility td {
+    @apply px-4 py-3 text-sm text-slate-800;
+}
+@utility error {
+    @apply mt-1 text-xs text-red-600;
+}
+
+/* Global Dark Mode overrides (toggled via html.dark) */
+html.dark {
+    color-scheme: dark;
+}
+html.dark body {
+    background-color: #0b1120 !important;
+    color: #e2e8f0 !important;
+}
+html.dark .bg-\[\#f8fafc\],
+html.dark .bg-\[\#f1f5f9\],
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-100,
+html.dark .bg-slate-100\/80 {
+    background-color: #162032 !important;
+}
+html.dark .bg-white,
+html.dark .bg-white\/60,
+html.dark aside,
+html.dark header,
+html.dark .card {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+    color: #e2e8f0;
+}
+html.dark .card-title {
+    background-color: #111b2e !important;
+    border-color: #1e293b !important;
+    color: #f8fafc !important;
+}
+/* Active nav pills & dark buttons */
+html.dark aside nav a.bg-slate-900,
+html.dark .bg-slate-900 {
+    background-color: #4f46e5 !important;
+    color: #ffffff !important;
+}
+/* Subtle tinted cards in dark mode */
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/40,
+html.dark .bg-emerald-50\/50 {
+    background-color: rgba(16, 185, 129, 0.10) !important;
+    border-color: rgba(16, 185, 129, 0.28) !important;
+}
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/40,
+html.dark .bg-amber-50\/50,
+html.dark .bg-amber-50\/60,
+html.dark .bg-amber-50\/70,
+html.dark .bg-amber-50\/80 {
+    background-color: rgba(245, 158, 11, 0.10) !important;
+    border-color: rgba(245, 158, 11, 0.28) !important;
+}
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/40,
+html.dark .bg-red-50,
+html.dark .bg-red-50\/60 {
+    background-color: rgba(244, 63, 94, 0.11) !important;
+    border-color: rgba(244, 63, 94, 0.30) !important;
+}
+html.dark .bg-brand-50,
+html.dark .bg-brand-50\/30,
+html.dark .bg-brand-50\/40,
+html.dark .bg-brand-50\/50,
+html.dark .bg-brand-50\/70 {
+    background-color: rgba(99, 102, 241, 0.12) !important;
+    border-color: rgba(99, 102, 241, 0.30) !important;
+}
+/* Borders & dividers */
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-300,
+html.dark .border-slate-300\/80,
+html.dark .divide-slate-100 > :not(:last-child),
+html.dark .divide-slate-200 > :not(:last-child) {
+    border-color: #1e293b !important;
+}
+html.dark .border-slate-900 {
+    border-color: #6366f1 !important;
+}
+/* Text contrast */
+html.dark .text-black,
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-gray-900,
+html.dark .text-gray-800 {
+    color: #f8fafc !important;
+}
+html.dark .td,
+html.dark td {
+    color: #e2e8f0 !important;
+}
+html.dark .label,
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-gray-700,
+html.dark .text-gray-600 {
+    color: #cbd5e1 !important;
+}
+html.dark .th,
+html.dark th,
+html.dark .text-slate-500,
+html.dark .text-slate-400,
+html.dark .text-gray-500,
+html.dark .text-gray-400 {
+    color: #94a3b8 !important;
+}
+html.dark .text-brand-700,
+html.dark .text-brand-600 {
+    color: #a5b4fc !important;
+}
+html.dark .text-emerald-800,
+html.dark .text-emerald-700 {
+    color: #6ee7b7 !important;
+}
+html.dark .text-amber-900,
+html.dark .text-amber-800,
+html.dark .text-amber-700 {
+    color: #fcd34d !important;
+}
+html.dark .text-rose-800,
+html.dark .text-rose-700,
+html.dark .text-red-800,
+html.dark .text-red-700,
+html.dark .text-red-600 {
+    color: #fda4af !important;
+}
+/* Status Badges in Dark Mode */
+html.dark .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.18) !important;
+}
+html.dark .bg-amber-100 {
+    background-color: rgba(245, 158, 11, 0.18) !important;
+}
+html.dark .bg-rose-100,
+html.dark .bg-red-100 {
+    background-color: rgba(244, 63, 94, 0.18) !important;
+}
+html.dark .bg-brand-100 {
+    background-color: rgba(99, 102, 241, 0.2) !important;
+}
+/* Inputs & Buttons */
+html.dark .input,
+html.dark select.input,
+html.dark textarea.input {
+    background-color: #0b1120 !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+html.dark .input::placeholder {
+    color: #64748b !important;
+}
+html.dark .btn-primary {
+    background-color: #6366f1 !important;
+    color: #ffffff !important;
+}
+html.dark .btn-primary:hover {
+    background-color: #4f46e5 !important;
+}
+html.dark .btn-secondary {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+html.dark .btn-secondary:hover {
+    background-color: #334155 !important;
+}
+html.dark tr:hover {
+    background-color: #162032 !important;
+}
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover {
+    background-color: #1e293b !important;
+}
+/* SVG Performance Gauge */
+html.dark svg path[stroke="#0f172a"] {
+    stroke: #6366f1 !important;
+}
+html.dark svg path[stroke="#e2e8f0"] {
+    stroke: #1e293b !important;
+}
+html.dark .fill-slate-900 {
+    fill: #f8fafc !important;
+}
+html.dark .fill-slate-400 {
+    fill: #94a3b8 !important;
+}
+
+/* Resizable Split-Pane & Sidebar Handles */
+.nexa-split-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    margin-left: -7px;
+    cursor: col-resize;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.nexa-split-handle::after {
+    content: '';
+    width: 3px;
+    height: 44px;
+    border-radius: 9999px;
+    background-color: rgba(148, 163, 184, 0.55);
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.nexa-split-handle:hover::after,
+.nexa-split-handle.is-dragging::after {
+    background-color: #6366f1;
+    opacity: 0.95;
+}
+
+/* Keep transparent logo crisp in dark mode (black n -> white n, blue dot stays blue) */
+html.dark img[src*="logo.png"] {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Mobile-first polish */
+html, body {
+    overflow-x: hidden;
+}
+@media (max-width: 639px) {
+    .input, select.input, textarea.input {
+        font-size: 16px; /* Prevents iOS Safari auto-zoom on input focus */
+    }
+    .btn:not(.btn-sm) {
+        min-height: 40px;
+    }
+}

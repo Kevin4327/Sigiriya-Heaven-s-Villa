@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Owner Dashboard | Sigiriya’s Heaven Villa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="wordmark" href="/" aria-label="Sigiriya’s Heaven Villa public site">Sigiriya’s Heaven Villa · Admin</a>
+      <div class="nav-actions">
+        <a class="btn btn--secondary btn--sm" href="/">Public Site</a>
+        <button class="btn btn--primary btn--sm" type="button" id="logout-btn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <section id="login-view" class="well" style="max-width: 480px; margin-inline: auto;">
+        <h1 style="font-size: var(--text-section);">Owner Sign In</h1>
+        <p style="margin-top: var(--space-sm);">Manage villa availability, booking requests, blocked dates, services, gallery, and reviews.</p>
+        <div id="login-error" class="status-banner status-banner--error" hidden style="margin-top: var(--space-md);"></div>
+        <form id="login-form" style="margin-top: var(--space-lg);">
+          <div class="field">
+            <label class="field-label" for="admin-user">Username</label>
+            <input class="input" id="admin-user" type="text" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="admin-pass">Password</label>
+            <input class="input" id="admin-pass" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn--primary" type="submit" style="width: 100%;">Sign In</button>
+        </form>
+      </section>
+
+      <section id="dashboard-view" hidden>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-md); margin-bottom: var(--space-xl);">
+          <h1 style="font-size: var(--text-section);">Property &amp; Booking Management</h1>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <a class="btn btn--secondary btn--sm" href="/api/admin/bookings.csv">Export Bookings CSV</a>
+          </div>
+        </div>
+
+        <div class="grid-3" id="overview-cards" style="margin-bottom: var(--space-2xl);"></div>
+
+        <div class="filter-bar" role="tablist" aria-label="Dashboard sections">
+          <button class="filter-btn" type="button" role="tab" aria-pressed="true" data-tab="bookings">Bookings</button>
+          <button class="filter-btn" type="button" role="tab" aria-pressed="false" data-tab="availability">Blocked Dates</button>
+          <button class="filter-btn" type="button" role="tab" aria-pressed="false" data-tab="villas">Villas</button>
+          <button class="filter-btn" type="button" role="tab" aria-pressed="false" data-tab="services">Services &amp; Dining</button>
+          <button class="filter-btn" type="button" role="tab" aria-pressed="false" data-tab="gallery">Gallery &amp; Reviews</button>
+          <button class="filter-btn" type="button" role="tab" aria-pressed="false" data-tab="emails">Email Log</button>
+        </div>
+
+        <div id="tab-bookings">
+          <div class="well" style="margin-bottom: var(--space-xl);">
+            <h2 style="font-size: var(--text-title);">Search &amp; Filter Reservations</h2>
+            <div class="grid-3" style="margin-top: var(--space-md);">
+              <input class="input" id="filter-search" type="search" placeholder="Search name, email, or reference">
+              <select class="select" id="filter-status">
+                <option value="">All statuses</option>
+                <option>New Request</option>
+                <option>Pending Confirmation</option>
+                <option>Confirmed</option>
+                <option>Declined</option>
+                <option>Cancelled</option>
+                <option>Completed</option>
+              </select>
+              <select class="select" id="filter-villa">
+                <option value="">All villas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Guest</th>
+                  <th>Villa &amp; Dates</th>
+                  <th>Services</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="well" style="margin-top: var(--space-2xl);">
+            <h2 style="font-size: var(--text-title);">Add Manual Reservation (Phone / WhatsApp / External)</h2>
+            <form id="manual-booking-form" class="grid-3" style="margin-top: var(--space-md);">
+              <select class="select" name="villa_id" id="manual-villa" required></select>
+              <input class="input" name="check_in" type="date" required aria-label="Check-in">
+              <input class="input" name="check_out" type="date" required aria-label="Check-out">
+              <input class="input" name="guest_name" type="text" placeholder="Guest full name" required>
+              <input class="input" name="guest_phone" type="tel" placeholder="Phone / WhatsApp" required>
+              <select class="select" name="status">
+                <option value="Confirmed">Confirmed</option>
+                <option value="Pending Confirmation">Pending Confirmation</option>
+              </select>
+              <button class="btn btn--primary" type="submit">Add Reservation</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="tab-availability" hidden>
+          <div class="well" style="margin-bottom: var(--space-xl);">
+            <h2 style="font-size: var(--text-title);">Block Dates for Maintenance or Owner Use</h2>
+            <form id="block-dates-form" class="grid-3" style="margin-top: var(--space-md);">
+              <select class="select" name="villa_id" id="block-villa" required></select>
+              <input class="input" name="start_date" type="date" required aria-label="Start date">
+              <input class="input" name="end_date" type="date" required aria-label="End date">
+              <input class="input" name="reason" type="text" placeholder="Reason (e.g. Maintenance)">
+              <button class="btn btn--primary" type="submit">Block Dates</button>
+            </form>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Villa</th><th>Start</th><th>End</th><th>Reason</th><th>Action</th></tr></thead>
+              <tbody id="blocked-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-villas" hidden>
+          <div id="villas-editor" class="grid-2"></div>
+        </div>
+
+        <div id="tab-services" hidden>
+          <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">Experiences &amp; Meal Options</h2>
+          <div id="services-editor" class="grid-2" style="margin-bottom: var(--space-2xl);"></div>
+          <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">Restaurants</h2>
+          <div id="restaurants-editor"></div>
+        </div>
+
+        <div id="tab-gallery" hidden>
+          <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">Gallery Photos</h2>
+          <div id="gallery-editor" class="grid-3" style="margin-bottom: var(--space-2xl);"></div>
+          <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">Guest Reviews</h2>
+          <div id="reviews-editor" class="grid-3"></div>
+        </div>
+
+        <div id="tab-emails" hidden>
+          <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">Email Notification Log</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Time</th><th>Recipient</th><th>Type</th><th>Subject</th></tr></thead>
+              <tbody id="emails-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { escapeHtml } from '/js/site.js';
+
+    let csrfToken = '';
+    let dashData = null;
+
+    const loginView = document.getElementById('login-view');
+    const dashView = document.getElementById('dashboard-view');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    async function api(url, opts = {}) {
+      const headers = { ...(opts.headers || {}) };
+      if (opts.body && !(opts.body instanceof FormData)) {
+        headers['Content-Type'] = 'application/json';
+      }
+      if (csrfToken) headers['X-CSRF-Token'] = csrfToken;
+      const res = await fetch(url, { ...opts, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    async function loadDashboard() {
+      dashData = await api('/api/admin/dashboard');
+      loginView.hidden = true;
+      dashView.hidden = false;
+      logoutBtn.hidden = false;
+      renderAll();
+    }
+
+    function renderAll() {
+      const c = dashData.counts || {};
+      document.getElementById('overview-cards').innerHTML = `
+        <div class="well"><strong>New Requests</strong><p style="font-size: var(--text-2xl); margin-top: var(--space-xs);">${c.new_requests || 0}</p></div>
+        <div class="well"><strong>Pending Confirmation</strong><p style="font-size: var(--text-2xl); margin-top: var(--space-xs);">${c.pending_confirmations || 0}</p></div>
+        <div class="well"><strong>Confirmed Upcoming</strong><p style="font-size: var(--text-2xl); margin-top: var(--space-xs);">${c.confirmed_upcoming || 0}</p></div>
+      `;
+
+      const villaOpts = dashData.villas.map((v) => `<option value="${v.id}">${escapeHtml(v.name)}</option>`).join('');
+      document.getElementById('filter-villa').innerHTML = `<option value="">All villas</option>${villaOpts}`;
+      document.getElementById('manual-villa').innerHTML = villaOpts;
+      document.getElementById('block-villa').innerHTML = villaOpts;
+
+      renderBookings();
+      renderBlocked();
+      renderVillasEditor();
+      renderServicesEditor();
+      renderGalleryAndReviews();
+      renderEmailLog();
+    }
+
+    function renderBookings() {
+      const q = document.getElementById('filter-search').value.toLowerCase();
+      const status = document.getElementById('filter-status').value;
+      const villaId = document.getElementById('filter-villa').value;
+
+      const filtered = dashData.bookings.filter((b) => {
+        if (status && b.status !== status) return false;
+        if (villaId && String(b.villa_id) !== villaId) return false;
+        if (q && !`${b.reference} ${b.guest_name} ${b.guest_email}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const statuses = ['New Request', 'Pending Confirmation', 'Confirmed', 'Declined', 'Cancelled', 'Completed'];
+      document.getElementById('bookings-tbody').innerHTML = filtered.map((b) => `
+        <tr>
+          <td><strong>${escapeHtml(b.reference)}</strong><br><small>${escapeHtml(b.source)}</small></td>
+          <td>${escapeHtml(b.guest_name)}<br><small>${escapeHtml(b.guest_email)}</small><br><small>${escapeHtml(b.guest_phone)}</small></td>
+          <td>${escapeHtml(b.villa_name)}<br>${escapeHtml(b.check_in)} to ${escapeHtml(b.check_out)} (${b.nights}n)</td>
+          <td>${b.services.map((s) => escapeHtml(s.service_name)).join(', ') || 'None'}</td>
+          <td>
+            <select class="select" data-booking-status="${b.id}" style="min-height: 44px;">
+              ${statuses.map((s) => `<option ${s === b.status ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td>
+            <button class="btn btn--secondary btn--sm" type="button" data-add-note="${b.id}">Add Note</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6">No bookings match the current filter.</td></tr>';
+
+      document.querySelectorAll('[data-booking-status]').forEach((sel) => {
+        sel.addEventListener('change', async () => {
+          try {
+            await api(`/api/admin/bookings/${sel.dataset.bookingStatus}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ status: sel.value })
+            });
+            await loadDashboard();
+          } catch (err) {
+            alert(err.message);
+            renderBookings();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-add-note]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const note = prompt('Internal booking note:');
+          if (!note) return;
+          await api(`/api/admin/bookings/${btn.dataset.addNote}/notes`, {
+            method: 'POST',
+            body: JSON.stringify({ note })
+          });
+          await loadDashboard();
+        });
+      });
+    }
+
+    function renderBlocked() {
+      document.getElementById('blocked-tbody').innerHTML = dashData.blockedDates.map((bd) => `
+        <tr>
+          <td>${escapeHtml(bd.villa_name)}</td>
+          <td>${escapeHtml(bd.start_date)}</td>
+          <td>${escapeHtml(bd.end_date)}</td>
+          <td>${escapeHtml(bd.reason)}</td>
+          <td><button class="btn btn--secondary btn--sm" type="button" data-unblock="${bd.id}">Remove</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="5">No blocked date ranges.</td></tr>';
+
+      document.querySelectorAll('[data-unblock]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await api(`/api/admin/blocked-dates/${btn.dataset.unblock}`, { method: 'DELETE' });
+          await loadDashboard();
+        });
+      });
+    }
+
+    function renderVillasEditor() {
+      document.getElementById('villas-editor').innerHTML = dashData.villas.map((v) => `
+        <form class="well" data-villa-form="${v.id}">
+          <h3>${escapeHtml(v.name)}</h3>
+          <div class="field" style="margin-top: var(--space-md);">
+            <label class="field-label">Official Name</label>
+            <input class="input" name="name" value="${escapeHtml(v.name)}" required>
+          </div>
+          <div class="field">
+            <label class="field-label">Max Occupancy</label>
+            <input class="input" name="max_occupancy" type="number" value="${v.max_occupancy ?? ''}">
+          </div>
+          <div class="field">
+            <label class="field-label">Bed Configuration</label>
+            <input class="input" name="bed_configuration" value="${escapeHtml(v.bed_configuration)}">
+          </div>
+          <div class="field">
+            <label class="field-label">Nightly Rate (USD)</label>
+            <input class="input" name="nightly_rate" type="number" step="0.01" value="${v.nightly_rate ?? ''}">
+          </div>
+          <div class="field">
+            <label class="field-label">Description</label>
+            <textarea class="textarea" name="description">${escapeHtml(v.description)}</textarea>
+          </div>
+          <button class="btn btn--primary" type="submit">Save Villa</button>
+        </form>
+      `).join('');
+
+      document.querySelectorAll('[data-villa-form]').forEach((f) => {
+        f.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const fd = new FormData(f);
+          await api(`/api/admin/villas/${f.dataset.villaForm}`, {
+            method: 'PATCH',
+            body: JSON.stringify(Object.fromEntries(fd.entries()))
+          });
+          await loadDashboard();
+        });
+      });
+    }
+
+    function renderServicesEditor() {
+      document.getElementById('services-editor').innerHTML = dashData.services.map((s) => `
+        <form class="well" data-svc-form="${s.id}">
+          <strong>${escapeHtml(s.name)}</strong>
+          <div class="field" style="margin-top: var(--space-sm);">
+            <label class="field-label">Confirmed Price (leave empty if on-request)</label>
+            <input class="input" name="price" type="number" step="0.01" value="${s.price ?? ''}">
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="is_enabled" ${s.is_enabled ? 'checked' : ''}> Enabled on website</label>
+          </div>
+          <button class="btn btn--secondary btn--sm" type="submit">Update</button>
+        </form>
+      `).join('');
+
+      document.querySelectorAll('[data-svc-form]').forEach((f) => {
+        f.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const price = f.querySelector('[name="price"]').value;
+          const is_enabled = f.querySelector('[name="is_enabled"]').checked;
+          await api(`/api/admin/services/${f.dataset.svcForm}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ price, is_price_confirmed: price !== '', is_enabled })
+          });
+          await loadDashboard();
+        });
+      });
+
+      document.getElementById('restaurants-editor').innerHTML = dashData.restaurants.map((r) => `
+        <div class="well" style="margin-bottom: var(--space-sm); display: flex; justify-content: space-between; align-items: center;">
+          <div><strong>${escapeHtml(r.name)}</strong> <small>${escapeHtml(r.cuisine)}</small></div>
+          <button class="btn btn--secondary btn--sm" type="button" data-del-rest="${r.id}">Remove</button>
+        </div>
+      `).join('');
+      document.querySelectorAll('[data-del-rest]').forEach((b) => {
+        b.addEventListener('click', async () => {
+          await api(`/api/admin/restaurants/${b.dataset.delRest}`, { method: 'DELETE' });
+          await loadDashboard();
+        });
+      });
+    }
+
+    function renderGalleryAndReviews() {
+      document.getElementById('gallery-editor').innerHTML = dashData.gallery.map((g) => `
+        <div class="well">
+          <div class="photo-frame" style="margin-bottom: var(--space-sm);">
+            <img src="${escapeHtml(g.image_url)}" alt="${escapeHtml(g.alt_text)}">
+          </div>
+          <strong>${escapeHtml(g.title)}</strong>
+          <p class="photo-caption">${escapeHtml(g.category)}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('reviews-editor').innerHTML = dashData.reviews.map((r) => `
+        <div class="well">
+          <p>${escapeHtml(r.quote)}</p>
+          <p class="photo-caption">${escapeHtml(r.attribution)} · ${escapeHtml(r.platform)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderEmailLog() {
+      document.getElementById('emails-tbody').innerHTML = dashData.emailLog.map((e) => `
+        <tr>
+          <td>${escapeHtml(e.created_at)}</td>
+          <td>${escapeHtml(e.recipient_email)}</td>
+          <td>${escapeHtml(e.recipient_type)}</td>
+          <td>${escapeHtml(e.subject)}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4">No emails logged yet.</td></tr>';
+    }
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        ['bookings', 'availability', 'villas', 'services', 'gallery', 'emails'].forEach((t) => {
+          document.getElementById(`tab-${t}`).hidden = t !== btn.dataset.tab;
+        });
+      });
+    });
+
+    ['filter-search', 'filter-status', 'filter-villa'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderBookings);
+    });
+
+    document.getElementById('manual-booking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('/api/admin/bookings', {
+          method: 'POST',
+          body: JSON.stringify(Object.fromEntries(new FormData(e.target).entries()))
+        });
+        e.target.reset();
+        await loadDashboard();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    document.getElementById('block-dates-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('/api/admin/blocked-dates', {
+          method: 'POST',
+          body: JSON.stringify(Object.fromEntries(new FormData(e.target).entries()))
+        });
+        e.target.reset();
+        await loadDashboard();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-error');
+      errEl.hidden = true;
+      try {
+        const res = await api('/api/admin/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: document.getElementById('admin-user').value,
+            password: document.getElementById('admin-pass').value
+          })
+        });
+        csrfToken = res.csrfToken;
+        await loadDashboard();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.hidden = false;
+      }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      await api('/api/admin/logout', { method: 'POST' });
+      csrfToken = '';
+      dashView.hidden = true;
+      loginView.hidden = false;
+      logoutBtn.hidden = true;
+    });
+
+    fetch('/api/admin/me').then((r) => r.json()).then((data) => {
+      if (data.authenticated) {
+        csrfToken = data.csrfToken;
+        loadDashboard();
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>

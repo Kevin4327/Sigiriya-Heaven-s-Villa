@@ -1,0 +1,12 @@
+node_modules/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+booking-engine/vendor/
+booking-engine/node_modules/
+booking-engine/database/database.sqlite
+booking-engine/storage/logs/*.log
+images/
+video/
+dist-pages/
+.DS_Store
