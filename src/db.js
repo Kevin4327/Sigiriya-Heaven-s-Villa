@@ -485,7 +485,7 @@ function seedInitialData() {
       address: '106/A Kalapuraya, Sigiriya, Sri Lanka',
       phone: '+94 76 916 7308',
       email: 'reservations@sigiriyasheavenvilla.lk',
-      maps_url: 'https://www.google.com/maps/place/Sigiriya%E2%80%99s+Heaven+Villa/',
+      maps_url: 'https://maps.app.goo.gl/wRv5DfML21RBdeH9A',
       booking_url: 'https://www.booking.com/hotel/lk/sigiri-heaven-villa.html',
       google_rating: '4.9',
       google_review_count: '30',
