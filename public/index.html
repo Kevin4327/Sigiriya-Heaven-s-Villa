@@ -215,7 +215,7 @@
           <div class="rule-row">
             <h3 class="rule-row__title">Sri Lankan Cookery Demonstration</h3>
             <p class="rule-row__body">Hosted at the property. Learn about traditional ingredients, spice preparation, and local cooking methods.</p>
-            <div class="rule-row__action"><a class="btn btn--secondary btn--sm" href="/experiences/#cookery">Explore</a></div>
+            <div class="rule-row__action"><a class="btn btn--secondary btn--sm" href="/cookery/">Explore</a></div>
           </div>
           <div class="rule-row">
             <h3 class="rule-row__title">Safari Arrangements</h3>
@@ -274,19 +274,26 @@
           </div>
         </div>
 
-        <div class="grid-3">
-          <article class="review-box">
-            <blockquote class="review-quote" style="margin: 0;">“The sweetest and kindest woman!”</blockquote>
-            <p class="photo-caption">Guest review mentioning host Nisha, <a href="https://www.booking.com/hotel/lk/sigiri-heaven-villa.html" target="_blank" rel="noopener noreferrer">Booking.com</a></p>
-          </article>
-          <article class="review-box">
-            <blockquote class="review-quote" style="margin: 0;">“The food on site is absolutely delicious!”</blockquote>
-            <p class="photo-caption">Guest review, <a href="https://www.booking.com/hotel/lk/sigiri-heaven-villa.html" target="_blank" rel="noopener noreferrer">Booking.com</a></p>
-          </article>
-          <article class="review-box">
-            <blockquote class="review-quote" style="margin: 0;">“A lovely little guesthouse in a peaceful area”</blockquote>
-            <p class="photo-caption">Guest review, <a href="https://www.booking.com/hotel/lk/sigiri-heaven-villa.html" target="_blank" rel="noopener noreferrer">Booking.com</a></p>
-          </article>
+        <div class="carousel-controls" style="margin-bottom: var(--space-md);">
+          <span class="photo-caption">Hover or focus any review to pause</span>
+          <button class="btn btn--secondary btn--sm" type="button" id="reviews-toggle" aria-pressed="false">Pause</button>
+        </div>
+
+        <div class="carousel-wrap">
+          <div class="marquee-track" id="reviews-carousel" style="animation-duration: 34s;" tabindex="0" aria-label="Guest reviews carousel">
+            <article class="review-box review-slide">
+              <blockquote class="review-quote" style="margin: 0;">“The sweetest and kindest woman!”</blockquote>
+              <p class="photo-caption">Guest review mentioning host Nisha, <a href="https://www.booking.com/hotel/lk/sigiri-heaven-villa.html" target="_blank" rel="noopener noreferrer">Booking.com</a></p>
+            </article>
+            <article class="review-box review-slide">
+              <blockquote class="review-quote" style="margin: 0;">“The food on site is absolutely delicious!”</blockquote>
+              <p class="photo-caption">Guest review, <a href="https://www.booking.com/hotel/lk/sigiri-heaven-villa.html" target="_blank" rel="noopener noreferrer">Booking.com</a></p>
+            </article>
+            <article class="review-box review-slide">
+              <blockquote class="review-quote" style="margin: 0;">“A lovely little guesthouse in a peaceful area”</blockquote>
+              <p class="photo-caption">Guest review, <a href="https://www.booking.com/hotel/lk/sigiri-heaven-villa.html" target="_blank" rel="noopener noreferrer">Booking.com</a></p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -378,6 +385,22 @@
     qIn.min = today;
     qOut.min = today;
     qIn.addEventListener('change', () => { if (qIn.value) qOut.min = qIn.value; });
+
+    const rTrack = document.getElementById('reviews-carousel');
+    const rToggle = document.getElementById('reviews-toggle');
+    if (rTrack && rToggle) {
+      [...rTrack.children].forEach((node) => {
+        const clone = node.cloneNode(true);
+        clone.classList.add('marquee-clone');
+        clone.setAttribute('aria-hidden', 'true');
+        rTrack.appendChild(clone);
+      });
+      rToggle.addEventListener('click', () => {
+        const paused = rTrack.classList.toggle('is-paused');
+        rToggle.textContent = paused ? 'Play' : 'Pause';
+        rToggle.setAttribute('aria-pressed', String(paused));
+      });
+    }
   </script>
   <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
   document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>

@@ -72,14 +72,15 @@
             <h2 class="opens">Sri Lankan Cookery Demonstration</h2>
             <p class="standfirst" style="margin-top: var(--space-md);">Hosted on site at Sigiriya’s Heaven Villa, offering guests a close look at traditional Sri Lankan ingredients, preparation methods, and home cooking.</p>
             <p style="margin-top: var(--space-md);">Enquire when submitting your booking request or ask during your stay. Format, timing, and pricing are confirmed directly by the host.</p>
-            <div style="margin-top: var(--space-lg);">
+            <div style="margin-top: var(--space-lg); display: flex; gap: var(--space-sm); flex-wrap: wrap;">
               <a class="btn btn--primary" href="/book/?service=cookery-demonstration">Request Cookery Demonstration</a>
+              <a class="btn btn--secondary" href="/cookery/">View Cookery Page</a>
             </div>
           </div>
           <div class="split__media">
             <figure style="margin: 0;">
               <div class="photo-frame" data-slot="exp-cookery" data-alt="Sri Lankan cookery demonstration spices and preparation">
-                <img src="/images/property/cookery-demonstration.jpg" width="1280" height="960" alt="Guest preparing spices on a traditional stone at Sigiriya's Heaven Villa">
+                <img src="/images/cookery/cookery-23.jpg" width="1280" height="960" alt="Traditional Sri Lankan curries in clay pots at the cookery demonstration">
               </div>
               <figcaption class="photo-caption">Hosted at the property · request only, confirmed by host</figcaption>
             </figure>
@@ -102,10 +103,57 @@
           <div class="split__media">
             <figure style="margin: 0;">
               <div class="photo-frame" data-slot="exp-safari" data-alt="Wildlife safari near Sigiriya">
-                <img src="/images/property/safari-elephant-jeep.jpg" width="1200" height="800" loading="lazy" alt="Guests in a safari jeep observing a wild elephant near Sigiriya">
+                <img src="/images/property/safari-jeeps-track.jpg" width="1024" height="768" loading="lazy" alt="Safari jeeps observing wild elephants on a track near Sigiriya">
               </div>
               <figcaption class="photo-caption">Regional safari coordination · subject to operator confirmation</figcaption>
             </figure>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-2xl);">
+          <div class="carousel-controls">
+            <div>
+              <h3 style="font-size: var(--text-title);">Safari Moments</h3>
+              <p class="photo-caption">Wild elephant sightings and jeep safaris arranged in the Cultural Triangle.</p>
+            </div>
+            <div style="display: flex; gap: var(--space-xs); align-items: center;">
+              <button class="btn btn--secondary btn--sm" type="button" id="safari-toggle" aria-pressed="false">Pause</button>
+            </div>
+          </div>
+
+          <div class="carousel-wrap">
+            <div class="marquee-track" id="safari-carousel" tabindex="0" aria-label="Safari photo carousel">
+              <figure class="carousel-slide" style="margin: 0;">
+                <div class="photo-frame photo-frame--tall">
+                  <img src="/images/property/safari-jeeps-track.jpg" width="1024" height="768" loading="lazy" alt="Safari jeeps alongside wild elephants on a dirt track">
+                </div>
+                <figcaption class="photo-caption">Jeep safari on the park trail</figcaption>
+              </figure>
+              <figure class="carousel-slide" style="margin: 0;">
+                <div class="photo-frame photo-frame--tall">
+                  <img src="/images/property/safari-elephant-family.jpg" width="1024" height="768" loading="lazy" alt="Wild elephant family with calf by a water puddle">
+                </div>
+                <figcaption class="photo-caption">Elephant family with calf</figcaption>
+              </figure>
+              <figure class="carousel-slide" style="margin: 0;">
+                <div class="photo-frame photo-frame--tall">
+                  <img src="/images/property/safari-tusker-1.jpg" width="768" height="1024" loading="lazy" style="object-position: 50% 35%;" alt="Sri Lankan tusker elephant walking along the safari trail">
+                </div>
+                <figcaption class="photo-caption">Sri Lankan tusker on the trail</figcaption>
+              </figure>
+              <figure class="carousel-slide" style="margin: 0;">
+                <div class="photo-frame photo-frame--tall">
+                  <img src="/images/property/safari-elephant-trunk.jpg" width="768" height="1024" loading="lazy" style="object-position: 50% 35%;" alt="Wild elephant raising its trunk in open parkland">
+                </div>
+                <figcaption class="photo-caption">Wild elephant in open parkland</figcaption>
+              </figure>
+              <figure class="carousel-slide" style="margin: 0;">
+                <div class="photo-frame photo-frame--tall">
+                  <img src="/images/property/safari-tusker-2.jpg" width="768" height="1024" loading="lazy" style="object-position: 50% 35%;" alt="Close view of a wild tusker in the forest">
+                </div>
+                <figcaption class="photo-caption">Afternoon wildlife encounter</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </div>
@@ -189,6 +237,21 @@
   </footer>
 
   <script type="module" src="/js/site.js"></script>
+  <script>
+    const sTrack = document.getElementById('safari-carousel');
+    const sToggle = document.getElementById('safari-toggle');
+    [...sTrack.children].forEach((node) => {
+      const clone = node.cloneNode(true);
+      clone.classList.add('marquee-clone');
+      clone.setAttribute('aria-hidden', 'true');
+      sTrack.appendChild(clone);
+    });
+    sToggle.addEventListener('click', () => {
+      const paused = sTrack.classList.toggle('is-paused');
+      sToggle.textContent = paused ? 'Play' : 'Pause';
+      sToggle.setAttribute('aria-pressed', String(paused));
+    });
+  </script>
   <script src="https://madebynexa.com/js/credit.js" defer></script>
 </body>
 </html>

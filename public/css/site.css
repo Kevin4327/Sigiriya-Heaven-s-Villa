@@ -644,6 +644,70 @@ h1, h2, h3 {
   box-shadow: var(--shadow-float);
 }
 
+/* Moving Image Carousel (Cookery Experience) */
+.carousel-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+@keyframes shv-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  gap: var(--gap-columns);
+  width: max-content;
+  animation: shv-marquee 40s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track.is-paused,
+.carousel-wrap:hover .marquee-track,
+.carousel-wrap:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.carousel-slide {
+  flex: 0 0 360px;
+}
+
+.review-slide {
+  flex: 0 0 380px;
+}
+
+@media (max-width: 40rem) {
+  .carousel-slide,
+  .review-slide {
+    flex: 0 0 290px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .marquee-clone {
+    display: none;
+  }
+}
+
 /* Sections */
 .section {
   padding-block: var(--section-gap-s);

@@ -67,7 +67,7 @@ export function checkLocalVillaAvailability(villaId, checkIn, checkOut, excludeB
  * Enabled when NEXA_BOOKING_BASE_URL and NEXA_BOOKING_PROPERTY_SLUG are configured.
  */
 export async function checkRemoteNexaAvailability(checkIn, checkOut, adults = 1) {
-  const baseUrl = process.env.NEXA_BOOKING_BASE_URL || 'http://127.0.0.1:8010';
+  const baseUrl = process.env.NEXA_BOOKING_BASE_URL || 'https://booking.madebynexa.com';
   const slug = process.env.NEXA_BOOKING_PROPERTY_SLUG || 'sigiriyas-heaven-villa';
   if (!baseUrl || !slug) return null;
 
@@ -90,7 +90,7 @@ export async function checkRemoteNexaAvailability(checkIn, checkOut, adults = 1)
 
 export async function forwardBookingToNexa(bookingRecord) {
   if (process.env.NEXA_BOOKING_DISABLED === '1') return { synced: false, mode: 'local' };
-  const baseUrl = process.env.NEXA_BOOKING_BASE_URL || 'http://127.0.0.1:8010';
+  const baseUrl = process.env.NEXA_BOOKING_BASE_URL || 'https://booking.madebynexa.com';
   const slug = process.env.NEXA_BOOKING_PROPERTY_SLUG || 'sigiriyas-heaven-villa';
   const apiKey = process.env.NEXA_BOOKING_API_KEY || 'shv_nexa_live_2026';
   if (!baseUrl || !slug || !apiKey) return { synced: false, mode: 'local' };

@@ -26,7 +26,11 @@ export function escapeHtml(str) {
 }
 
 export async function fetchBootstrap() {
-  const res = await fetch('/api/public/bootstrap');
-  if (!res.ok) throw new Error('Unable to load property information.');
-  return res.json();
+  try {
+    const res = await fetch('/api/public/bootstrap');
+    if (res.ok) return await res.json();
+  } catch {}
+  const fallback = await fetch('/data/bootstrap.json');
+  if (!fallback.ok) throw new Error('Unable to load property information.');
+  return fallback.json();
 }

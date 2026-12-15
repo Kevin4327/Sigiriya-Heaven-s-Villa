@@ -11,7 +11,8 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 const DB_PATH = process.env.DB_PATH || path.join(DATA_DIR, 'sigiriya.db');
 export const db = new DatabaseSync(DB_PATH);
 
-db.exec('PRAGMA journal_mode = WAL;');
+db.exec('PRAGMA journal_mode = DELETE;');
+db.exec('PRAGMA busy_timeout = 5000;');
 db.exec('PRAGMA foreign_keys = ON;');
 
 export function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {

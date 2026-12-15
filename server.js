@@ -93,7 +93,8 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-app.get('/api/public/bootstrap', (_req, res) => {
+let cachedBootstrap = null;
+function buildBootstrapPayload() {
   const settings = getSettingsMap();
   const villas = db.prepare('SELECT * FROM villas WHERE is_active = 1 ORDER BY sort_order ASC, id ASC').all();
   for (const v of villas) {
@@ -105,8 +106,27 @@ app.get('/api/public/bootstrap', (_req, res) => {
   const attractions = db.prepare('SELECT * FROM attractions ORDER BY sort_order ASC, id ASC').all();
   const reviews = db.prepare('SELECT * FROM reviews WHERE is_enabled = 1 ORDER BY display_order ASC, id ASC').all();
   const gallery = db.prepare('SELECT * FROM gallery_images WHERE is_visible = 1 ORDER BY sort_order ASC, id ASC').all();
+  const payload = { settings, villas, services, restaurants, attractions, reviews, gallery };
+  cachedBootstrap = payload;
+  try {
+    const outDir = path.join(PUBLIC_DIR, 'data');
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'bootstrap.json'), JSON.stringify(payload));
+  } catch {}
+  return payload;
+}
 
-  res.json({ settings, villas, services, restaurants, attractions, reviews, gallery });
+try {
+  buildBootstrapPayload();
+} catch {}
+
+app.get('/api/public/bootstrap', (_req, res) => {
+  try {
+    res.json(buildBootstrapPayload());
+  } catch (err) {
+    if (cachedBootstrap) return res.json(cachedBootstrap);
+    res.status(500).json({ error: err.message });
+  }
 });
 
 app.get('/api/public/availability', (req, res) => {
@@ -569,6 +589,7 @@ app.get('/sitemap.xml', (req, res) => {
     { path: '/', priority: '1.0', freq: 'weekly' },
     { path: '/stay/', priority: '0.9', freq: 'weekly' },
     { path: '/experiences/', priority: '0.8', freq: 'monthly' },
+    { path: '/cookery/', priority: '0.8', freq: 'monthly' },
     { path: '/cabana/', priority: '0.8', freq: 'monthly' },
     { path: '/dining/', priority: '0.8', freq: 'monthly' },
     { path: '/explore-sigiriya/', priority: '0.8', freq: 'monthly' },
@@ -589,6 +610,7 @@ const pageRoutes = {
   '/': 'index.html',
   '/stay': 'stay/index.html',
   '/experiences': 'experiences/index.html',
+  '/cookery': 'cookery/index.html',
   '/cabana': 'cabana/index.html',
   '/dining': 'dining/index.html',
   '/explore-sigiriya': 'explore-sigiriya/index.html',
