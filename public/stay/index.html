@@ -177,35 +177,37 @@
 
   <script type="module">
     import '/js/site.js';
-    import { fetchBootstrap, escapeHtml } from '/js/site.js';
+    import { fetchBootstrap, escapeHtml, t, translateDynamicRecord } from '/js/site.js';
 
-    fetchBootstrap().then(({ villas }) => {
+    let cachedVillas = [];
+    function renderVillas() {
       const container = document.getElementById('villas-container');
-      if (!villas || !villas.length) return;
-      container.innerHTML = villas.map((v, idx) => {
+      if (!cachedVillas.length) return;
+      container.innerHTML = cachedVillas.map((raw, idx) => {
+        const v = translateDynamicRecord('villas', raw.slug, raw);
         const img = (v.images && v.images[0]) || {};
         const reverse = idx % 2 === 1 ? ' split--reverse' : '';
         return `
-          <article class="split${reverse}" id="${escapeHtml(v.slug)}" style="${idx < villas.length - 1 ? 'margin-bottom: var(--space-3xl);' : ''}">
+          <article class="split${reverse}" id="${escapeHtml(v.slug)}" style="${idx < cachedVillas.length - 1 ? 'margin-bottom: var(--space-3xl);' : ''}">
             <div class="split__text">
               <h2 class="opens">${escapeHtml(v.name)}</h2>
               <p class="standfirst" style="margin-top: var(--space-md);">${escapeHtml(v.description)}</p>
               <dl class="fact-list" style="margin-top: var(--space-lg);">
-                <dt>Maximum occupancy</dt><dd>${v.max_occupancy ? `${escapeHtml(v.max_occupancy)} guests` : 'Confirm with property'}</dd>
-                <dt>Bed configuration</dt><dd>${escapeHtml(v.bed_configuration)}</dd>
-                <dt>Bathroom details</dt><dd>${escapeHtml(v.bathroom_details)}</dd>
-                <dt>Air conditioning</dt><dd>${escapeHtml(v.air_conditioning)}</dd>
-                <dt>Outdoor area</dt><dd>${escapeHtml(v.outdoor_area)}</dd>
-                <dt>Nightly rate</dt><dd>${v.nightly_rate !== null ? `${escapeHtml(v.currency)} ${escapeHtml(v.nightly_rate)} / night` : escapeHtml(v.rate_note)}</dd>
+                <dt>${escapeHtml(t('Maximum occupancy'))}</dt><dd>${v.max_occupancy ? `${escapeHtml(v.max_occupancy)} guests` : escapeHtml(t('Confirm with property'))}</dd>
+                <dt>${escapeHtml(t('Bed configuration'))}</dt><dd>${escapeHtml(v.bed_configuration)}</dd>
+                <dt>${escapeHtml(t('Bathroom details'))}</dt><dd>${escapeHtml(v.bathroom_details)}</dd>
+                <dt>${escapeHtml(t('Air conditioning'))}</dt><dd>${escapeHtml(v.air_conditioning)}</dd>
+                <dt>${escapeHtml(t('Outdoor area'))}</dt><dd>${escapeHtml(v.outdoor_area)}</dd>
+                <dt>${escapeHtml(t('Nightly rate'))}</dt><dd>${v.nightly_rate !== null ? `${escapeHtml(v.currency)} ${escapeHtml(v.nightly_rate)} / night` : escapeHtml(v.rate_note)}</dd>
               </dl>
               <div style="margin-top: var(--space-lg);">
-                <a class="btn btn--primary" href="/book/?villa=${encodeURIComponent(v.slug)}">Check Availability for ${escapeHtml(v.name)}</a>
+                <a class="btn btn--primary" href="/book/?villa=${encodeURIComponent(v.slug)}">${escapeHtml(t('Check Availability'))} · ${escapeHtml(v.name)}</a>
               </div>
             </div>
             <div class="split__media">
               <figure style="margin: 0;">
                 <div class="photo-frame">
-                  <img src="${escapeHtml(img.image_url || '/images/canopy-bed-and-wardrobes-in-khan-pool-suite-at-amantaka-luxu-1920.jpg')}" width="1920" height="1280" loading="lazy" alt="${escapeHtml(img.alt_text || v.name)}">
+                  <img src="${escapeHtml(img.image_url || '/images/property/villa-01-bedroom.jpg')}" width="1920" height="1280" loading="lazy" alt="${escapeHtml(img.alt_text || v.name)}">
                 </div>
                 ${img.caption ? `<figcaption class="photo-caption">${escapeHtml(img.caption)}</figcaption>` : ''}
               </figure>
@@ -213,7 +215,13 @@
           </article>
         `;
       }).join('');
+    }
+
+    fetchBootstrap().then(({ villas }) => {
+      cachedVillas = villas || [];
+      renderVillas();
     }).catch(() => {});
+    window.addEventListener('shv:langchange', renderVillas);
   </script>
   <script src="https://madebynexa.com/js/credit.js" defer></script>
 </body>

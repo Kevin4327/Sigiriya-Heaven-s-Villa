@@ -145,6 +145,64 @@ h1, h2, h3 {
   flex-shrink: 0;
 }
 
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+}
+
+.site-header--overlay .lang-switcher {
+  background: var(--color-glass);
+  border-color: var(--color-glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+}
+
+.lang-btn:hover {
+  opacity: 1;
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: var(--color-paper);
+  opacity: 1;
+  box-shadow: 0 1px 4px oklch(18% 0.018 155 / 0.14);
+}
+
+.lang-btn svg {
+  border-radius: 2px;
+  display: block;
+}
+
+@media (max-width: 40rem) {
+  .lang-btn {
+    width: 24px;
+    height: 22px;
+  }
+  .lang-btn svg {
+    width: 14px;
+    height: 10px;
+  }
+}
+
 .nav-toggle {
   display: none;
   background: var(--color-paper);

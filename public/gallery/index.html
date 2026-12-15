@@ -145,7 +145,7 @@
 
   <script type="module">
     import '/js/site.js';
-    import { fetchBootstrap, escapeHtml } from '/js/site.js';
+    import { fetchBootstrap, escapeHtml, t } from '/js/site.js';
 
     let allPhotos = [];
     let filteredPhotos = [];
@@ -162,7 +162,7 @@
     function renderFilters() {
       const cats = ['All Photos', ...new Set(allPhotos.map((p) => p.category))];
       filtersEl.innerHTML = cats.map((c) => `
-        <button class="filter-btn" type="button" aria-pressed="${c === activeCategory}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>
+        <button class="filter-btn" type="button" aria-pressed="${c === activeCategory}" data-cat="${escapeHtml(c)}">${escapeHtml(t(c))}</button>
       `).join('');
       filtersEl.querySelectorAll('button').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -172,6 +172,8 @@
         });
       });
     }
+
+    window.addEventListener('shv:langchange', renderFilters);
 
     function renderGrid() {
       filteredPhotos = activeCategory === 'All Photos'

@@ -1,6 +1,11 @@
-// Shared navigation toggle and helper utilities for Sigiriya's Heaven Villa
+// Shared navigation toggle, i18n language switcher, and helper utilities
+import { getLang, mountLanguageSwitcher, t, translateDynamicRecord } from './i18n.js';
+
+export { getLang, t, translateDynamicRecord };
 
 document.addEventListener('DOMContentLoaded', () => {
+  mountLanguageSwitcher();
+
   const toggle = document.querySelector('[data-nav-toggle]');
   const menu = document.querySelector('[data-nav-menu]');
   if (toggle && menu) {

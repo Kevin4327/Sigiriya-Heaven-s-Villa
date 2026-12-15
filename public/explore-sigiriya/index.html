@@ -175,25 +175,27 @@
 
   <script type="module">
     import '/js/site.js';
-    import { fetchBootstrap, escapeHtml } from '/js/site.js';
+    import { fetchBootstrap, escapeHtml, t, translateDynamicRecord } from '/js/site.js';
 
-    fetchBootstrap().then(({ attractions }) => {
+    let cachedAttractions = [];
+    function renderAttractions() {
       const el = document.getElementById('attractions-container');
-      if (!attractions || !attractions.length) return;
-      el.innerHTML = attractions.map((a, idx) => {
+      if (!cachedAttractions.length) return;
+      el.innerHTML = cachedAttractions.map((raw, idx) => {
+        const a = translateDynamicRecord('attractions', raw.slug, raw);
         const reverse = idx % 2 === 1 ? ' split--reverse' : '';
         const pos = a.image_url && (a.image_url.includes('mapagala') || a.image_url.includes('kayam-wewa'))
           ? 'object-position: 50% 76%;'
           : '';
         return `
-          <article class="split${reverse}" id="${escapeHtml(a.slug)}" style="${idx < attractions.length - 1 ? 'margin-bottom: var(--space-3xl);' : ''}">
+          <article class="split${reverse}" id="${escapeHtml(a.slug)}" style="${idx < cachedAttractions.length - 1 ? 'margin-bottom: var(--space-3xl);' : ''}">
             <div class="split__text">
               <h2 class="opens">${escapeHtml(a.name)}</h2>
               <p class="standfirst" style="margin-top: var(--space-md);">${escapeHtml(a.summary)}</p>
               <p style="margin-top: var(--space-md);">${escapeHtml(a.visitor_notes)}</p>
               <p class="photo-caption" style="margin-top: var(--space-sm);">${escapeHtml(a.distance_note)}</p>
               <div style="margin-top: var(--space-lg);">
-                <a class="btn btn--secondary" href="${escapeHtml(a.map_url)}" target="_blank" rel="noopener noreferrer">Open Map Directions</a>
+                <a class="btn btn--secondary" href="${escapeHtml(a.map_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('Open Map Directions'))}</a>
               </div>
             </div>
             <div class="split__media">
@@ -207,7 +209,13 @@
           </article>
         `;
       }).join('');
+    }
+
+    fetchBootstrap().then(({ attractions }) => {
+      cachedAttractions = attractions || [];
+      renderAttractions();
     }).catch(() => {});
+    window.addEventListener('shv:langchange', renderAttractions);
   </script>
   <script src="https://madebynexa.com/js/credit.js" defer></script>
 </body>
