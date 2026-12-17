@@ -28,7 +28,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
@@ -316,7 +317,7 @@
           <label class="well" style="display: block; cursor: ${isUnavailable ? 'not-allowed' : 'pointer'}; border: 2px solid ${isSelected ? 'var(--color-accent)' : 'var(--color-rule-2)'}; opacity: ${isUnavailable ? '0.6' : '1'};">
             <input type="radio" name="villa_id" value="${v.id}" ${isSelected ? 'checked' : ''} ${isUnavailable ? 'disabled' : ''} class="visually-hidden">
             <div class="photo-frame" style="margin-bottom: var(--space-md);">
-              <img src="${escapeHtml(img.image_url || '/images/canopy-bed-and-wardrobes-in-khan-pool-suite-at-amantaka-luxu-1920.jpg')}" width="1920" height="1280" alt="${escapeHtml(v.name)}">
+              <img src="${escapeHtml(img.image_url || '/images/canopy-bed-and-wardrobes-in-khan-pool-suite-at-amantaka-luxu-1920.jpg')}" width="1920" height="1280" loading="lazy" decoding="async" alt="${escapeHtml(v.name)}">
             </div>
             <strong>${escapeHtml(v.name)}</strong>
             <p class="photo-caption">${v.max_occupancy ? `Up to ${v.max_occupancy} guests` : 'Occupancy confirmed on enquiry'}</p>
