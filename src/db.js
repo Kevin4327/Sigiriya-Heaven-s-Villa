@@ -249,7 +249,7 @@ function seedInitialData() {
       'villa-01',
       'Villa 01',
       'Private garden-view villa with air conditioning & veranda',
-      'One of two private villas at Sigiriya’s Heaven Villa in Kalapuraya, approx. 1.2 km from Sigiriya Rock Fortress. Air-conditioned and soundproofed with an extra-long double bed, private hot-shower bathroom, and shaded veranda.',
+      'One of two private villas at Sigiri Heaven Villa in Kalapuraya, approx. 1.2 km from Sigiriya Rock Fortress. Air-conditioned and soundproofed with an extra-long double bed, private hot-shower bathroom, and shaded veranda.',
       2,
       'Extra-long double bed',
       'Private en-suite bathroom with hot shower, bidet & free toiletries',
@@ -481,10 +481,10 @@ function seedInitialData() {
   if (settingCount === 0) {
     const insS = db.prepare('INSERT INTO site_settings (key, value) VALUES (?, ?)');
     const defaults = {
-      property_name: 'Sigiriya’s Heaven Villa',
+      property_name: 'Sigiri Heaven Villa',
       address: '106/A Kalapuraya, Sigiriya, Sri Lanka',
       phone: '+94 76 916 7308',
-      email: 'reservations@sigiriyasheavenvilla.lk',
+      email: 'reservations@sigiriheavenvilla.com',
       maps_url: 'https://maps.app.goo.gl/wRv5DfML21RBdeH9A',
       booking_url: 'https://www.booking.com/hotel/lk/sigiri-heaven-villa.html',
       google_rating: '4.9',

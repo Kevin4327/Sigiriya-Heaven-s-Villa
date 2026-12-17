@@ -15,17 +15,17 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'name' => 'Sigiriya’s Heaven Villa Owner',
-            'email' => 'admin@sigiriyasheavenvilla.lk',
+            'name' => 'Sigiri Heaven Villa Owner',
+            'email' => 'admin@sigiriheavenvilla.com',
             'password' => Hash::make('SigiriyaAdmin2026!'),
             'role' => 'admin',
         ]);
 
         $property = Property::create([
-            'name' => 'Sigiriya’s Heaven Villa',
+            'name' => 'Sigiri Heaven Villa',
             'slug' => 'sigiriyas-heaven-villa',
             'type' => 'villa',
-            'email' => 'reservations@sigiriyasheavenvilla.lk',
+            'email' => 'reservations@sigiriheavenvilla.com',
             'phone' => '+94 76 916 7308',
             'whatsapp' => '+94 76 916 7308',
             'address' => '106/A Kalapuraya, Sigiriya, Sri Lanka',

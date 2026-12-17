@@ -80,7 +80,7 @@ const TEXT_MAP = {
 
     // Subpage Heroes & Sections
     'Our Two Villas in Sigiriya': 'Unsere zwei Villen in Sigiriya',
-    'Choose between two individual private villas at Sigiriya’s Heaven Villa, each reserved separately for your stay.': 'Wählen Sie zwischen zwei individuellen Privatvillen im Sigiriya’s Heaven Villa, die jeweils separat gebucht werden.',
+    'Choose between two individual private villas at Sigiri Heaven Villa, each reserved separately for your stay.': 'Wählen Sie zwischen zwei individuellen Privatvillen im Sigiri Heaven Villa, die jeweils separat gebucht werden.',
     'Experiences at the Villa': 'Erlebnisse in der Villa',
     'Cookery demonstrations, safari arrangements, and the outdoor cabana — requested with your stay and confirmed by your host.': 'Kochvorführungen, Safari-Arrangements und die Garten-Cabana – einfach mit Ihrer Buchung anfragen.',
     'Request Cookery Demonstration': 'Kochvorführung anfragen',
@@ -212,7 +212,7 @@ const TEXT_MAP = {
     'Open Google Maps listing': 'Abrir en Google Maps',
 
     'Our Two Villas in Sigiriya': 'Nuestras Dos Villas en Sigiriya',
-    'Choose between two individual private villas at Sigiriya’s Heaven Villa, each reserved separately for your stay.': 'Elija entre dos villas privadas independientes en Sigiriya’s Heaven Villa, reservadas por separado.',
+    'Choose between two individual private villas at Sigiri Heaven Villa, each reserved separately for your stay.': 'Elija entre dos villas privadas independientes en Sigiri Heaven Villa, reservadas por separado.',
     'Experiences at the Villa': 'Experiencias en la Villa',
     'Cookery demonstrations, safari arrangements, and the outdoor cabana — requested with your stay and confirmed by your host.': 'Demostraciones culinarias, safaris y cabaña exterior bajo solicitud directa.',
     'Request Cookery Demonstration': 'Solicitar Demostración Culinaria',
@@ -342,7 +342,7 @@ const TEXT_MAP = {
     'Open Google Maps listing': 'Открыть на Google Картах',
 
     'Our Two Villas in Sigiriya': 'Две наши виллы в Сигирии',
-    'Choose between two individual private villas at Sigiriya’s Heaven Villa, each reserved separately for your stay.': 'Выберите одну из двух отдельных частных вилл в Sigiriya’s Heaven Villa.',
+    'Choose between two individual private villas at Sigiri Heaven Villa, each reserved separately for your stay.': 'Выберите одну из двух отдельных частных вилл в Sigiri Heaven Villa.',
     'Experiences at the Villa': 'Впечатления на вилле',
     'Cookery demonstrations, safari arrangements, and the outdoor cabana — requested with your stay and confirmed by your host.': 'Кулинарные демонстрации, сафари и садовая кабана — по запросу при бронировании.',
     'Request Cookery Demonstration': 'Запросить мастер-класс',
