@@ -15,13 +15,13 @@ class IcalService
     public function generateRoomIcs(Room $room): string
     {
         $room->loadMissing('property');
-        $host = parse_url(config('app.url', 'https://booking.madebynexa.com'), PHP_URL_HOST) ?: 'booking.madebynexa.com';
+        $host = parse_url(config('app.url', 'https://app.sigiriheavenvilla.com'), PHP_URL_HOST) ?: 'app.sigiriheavenvilla.com';
         $dtStamp = now('UTC')->format('Ymd\THis\Z');
 
         $lines = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Studio Nexa//Nexa Booking Engine//EN',
+            'PRODID:-//Sigiri Heaven Villa//Booking Engine//EN',
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
             'X-WR-CALNAME:' . $this->escapeIcs("{$room->property->name} - {$room->room_number}"),

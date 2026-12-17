@@ -168,7 +168,7 @@
     </main>
 
     <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-400">
-        Powered by Studio Nexa Booking Engine · booking.madebynexa.com
+        Sigiri Heaven Villa · Direct Reservations · sigiriheavenvilla.com
     </footer>
 </body>
 </html>

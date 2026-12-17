@@ -67,10 +67,10 @@
            :style="isDesktop ? ('width:' + (sidebarCollapsed ? 64 : 244) + 'px') : ''">
         <div class="flex h-14 items-center justify-between gap-2 border-b border-slate-200 px-4">
             <div x-show="!isDesktop || !sidebarCollapsed" class="flex items-center gap-2 min-w-0">
-                <img src="/logo.png" alt="Studio Nexa" class="h-6 object-contain">
+                <img src="/logo.png" alt="Sigiri Heaven Villa" class="h-7 w-7 rounded object-contain">
                 <span class="rounded bg-brand-50 px-1.5 py-0.5 text-[10px] font-semibold text-brand-700">BOOKING</span>
             </div>
-            <img x-show="isDesktop && sidebarCollapsed" x-cloak src="/logo.png" alt="n." class="mx-auto h-6 w-6 object-contain">
+            <img x-show="isDesktop && sidebarCollapsed" x-cloak src="/logo.png" alt="SHV" class="mx-auto h-6 w-6 rounded object-contain">
             <button type="button" @click="nav = false" class="rounded-md p-1 text-slate-500 hover:bg-slate-100 md:hidden">&times;</button>
         </div>
 

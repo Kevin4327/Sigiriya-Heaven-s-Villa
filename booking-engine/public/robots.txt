@@ -1,2 +1,9 @@
 User-agent: *
-Disallow:
+Allow: /book
+Disallow: /login
+Disallow: /dashboard
+Disallow: /calendar
+Disallow: /bookings
+Disallow: /channels
+Disallow: /settings
+Disallow: /ical/
