@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/Sigiriya-Heaven-s-Villa/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/Sigiriya-Heaven-s-Villa/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/Sigiriya-Heaven-s-Villa/apple-touch-icon.png">
+  <title>Photo Gallery | Sigiri Heaven Villa</title>
+  <meta name="description" content="Browse photographs of Villa 01, Villa 02, the outdoor cabana, cookery demonstrations, Sri Lankan dining, and Sigiriya surroundings.">
+  <link rel="canonical" href="https://sigiriheavenvilla.com/gallery/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sigiri Heaven Villa">
+  <meta property="og:title" content="Photo Gallery | Sigiri Heaven Villa">
+  <meta property="og:description" content="Browse photographs of Villa 01, Villa 02, the outdoor cabana, Sri Lankan dining, and Sigiriya surroundings.">
+  <meta property="og:url" content="https://sigiriheavenvilla.com/gallery/">
+  <meta property="og:image" content="/images/canopy-bed-and-wardrobes-in-khan-pool-suite-at-amantaka-luxu-1920.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sigiriheavenvilla.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Gallery", "item": "https://sigiriheavenvilla.com/gallery/" }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/Sigiriya-Heaven-s-Villa/css/site.css">
+</head>
+<body>
+  <header class="site-header site-header--overlay">
+    <div class="container nav-bar">
+      <a class="wordmark" href="/Sigiriya-Heaven-s-Villa/" aria-label="Sigiri Heaven Villa home"><img class="brand-logo" src="/Sigiriya-Heaven-s-Villa/images/brand-logo.png" width="38" height="38" alt=""><span>Sigiri Heaven Villa</span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="nav-pill-shell" aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav" data-nav-menu>
+          <li><a class="nav-link" href="/Sigiriya-Heaven-s-Villa/">Home</a></li>
+          <li><a class="nav-link" href="/Sigiriya-Heaven-s-Villa/stay/">Stay</a></li>
+          <li><a class="nav-link" href="/Sigiriya-Heaven-s-Villa/experiences/">Experiences</a></li>
+          <li><a class="nav-link" href="/Sigiriya-Heaven-s-Villa/cabana/">Cabana</a></li>
+          <li><a class="nav-link" href="/Sigiriya-Heaven-s-Villa/dining/">Dining</a></li>
+          <li><a class="nav-link" href="/Sigiriya-Heaven-s-Villa/explore-sigiriya/">Explore</a></li>
+          <li><a class="nav-link" href="/Sigiriya-Heaven-s-Villa/gallery/" aria-current="page">Gallery</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn--on-dark btn--sm" href="/Sigiriya-Heaven-s-Villa/book/">Book Your Stay</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero__media">
+        <img src="/Sigiriya-Heaven-s-Villa/images/property/villas-exterior-wide.jpg" width="1280" height="960" fetchpriority="high" alt="Both private villas and shaded verandas at Sigiri Heaven Villa">
+      </div>
+      <div class="page-hero__scrim" aria-hidden="true"></div>
+      <div class="container page-hero__content">
+        <h1>Photo Gallery</h1>
+        <p class="lead">Filter by villa, outdoor cabana, dining, or surroundings, and tap any photograph to view it full screen.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" id="gallery-filters" role="toolbar" aria-label="Gallery category filters"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox__panel">
+      <img class="lightbox__img" id="lightbox-img" src="" alt="">
+      <div class="lightbox__bar">
+        <div>
+          <strong id="lightbox-title"></strong>
+          <p id="lightbox-caption" style="color: var(--color-paper-2); font-size: var(--text-sm);"></p>
+        </div>
+        <div style="display: flex; gap: var(--space-sm);">
+          <button class="btn btn--secondary-on-dark btn--sm" type="button" id="lb-prev">Previous</button>
+          <button class="btn btn--secondary-on-dark btn--sm" type="button" id="lb-next">Next</button>
+          <button class="btn btn--on-dark btn--sm" type="button" id="lb-close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h2 class="footer-top__title">Ready for a quiet stay in Sigiriya?</h2>
+        </div>
+        <div class="footer-top__actions">
+          <a class="btn btn--on-dark" href="/Sigiriya-Heaven-s-Villa/book/">Book Your Stay</a>
+          <a class="btn btn--secondary-on-dark" href="tel:+94769167308">Call +94 76 916 7308</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <p class="wordmark"><img class="brand-logo brand-logo--footer" src="/Sigiriya-Heaven-s-Villa/images/brand-logo.png" width="52" height="52" alt="Sigiri Heaven Villa logo"><span>Sigiri Heaven Villa</span></p>
+          <p style="margin-top: var(--space-sm); color: var(--color-paper-2); max-width: 34ch;">Two private villas in Kalapuraya with Sri Lankan cookery demonstrations, safari arrangements, and an outdoor garden cabana.</p>
+        </div>
+        <div>
+          <p class="footer-heading">The Property</p>
+          <ul class="footer-links">
+            <li><a href="/Sigiriya-Heaven-s-Villa/">Home</a></li>
+            <li><a href="/Sigiriya-Heaven-s-Villa/stay/">Our Two Villas</a></li>
+            <li><a href="/Sigiriya-Heaven-s-Villa/experiences/">Experiences</a></li>
+            <li><a href="/Sigiriya-Heaven-s-Villa/cabana/">Outdoor Cabana</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Explore &amp; Book</p>
+          <ul class="footer-links">
+            <li><a href="/Sigiriya-Heaven-s-Villa/dining/">Dining &amp; Meals</a></li>
+            <li><a href="/Sigiriya-Heaven-s-Villa/explore-sigiriya/">Explore Sigiriya</a></li>
+            <li><a href="/Sigiriya-Heaven-s-Villa/gallery/">Photo Gallery</a></li>
+            <li><a href="/Sigiriya-Heaven-s-Villa/book/">Book Your Stay</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Visit &amp; Contact</p>
+          <ul class="footer-links">
+            <li>106/A Kalapuraya, Sigiriya, Sri Lanka</li>
+            <li><a href="tel:+94769167308">+94 76 916 7308</a></li>
+            <li><a href="https://maps.app.goo.gl/wRv5DfML21RBdeH9A" target="_blank" rel="noopener noreferrer">Google Maps Directions</a></li>
+            <li><a href="/Sigiriya-Heaven-s-Villa/admin/">Owner Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-colophon">
+        <span>Sigiri Heaven Villa · Kalapuraya, Sigiriya</span>
+        <span>Direct Villa Reservations &amp; Local Experiences</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import '/Sigiriya-Heaven-s-Villa/js/site.js';
+    import { fetchBootstrap, escapeHtml, t } from '/Sigiriya-Heaven-s-Villa/js/site.js';
+
+    let allPhotos = [];
+    let filteredPhotos = [];
+    let currentIndex = 0;
+    let activeCategory = 'All Photos';
+
+    const filtersEl = document.getElementById('gallery-filters');
+    const gridEl = document.getElementById('gallery-grid');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbCaption = document.getElementById('lightbox-caption');
+
+    function renderFilters() {
+      const cats = ['All Photos', ...new Set(allPhotos.map((p) => p.category))];
+      filtersEl.innerHTML = cats.map((c) => `
+        <button class="filter-btn" type="button" aria-pressed="${c === activeCategory}" data-cat="${escapeHtml(c)}">${escapeHtml(t(c))}</button>
+      `).join('');
+      filtersEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderGrid();
+        });
+      });
+    }
+
+    window.addEventListener('shv:langchange', renderFilters);
+
+    function renderGrid() {
+      filteredPhotos = activeCategory === 'All Photos'
+        ? allPhotos
+        : allPhotos.filter((p) => p.category === activeCategory);
+
+      gridEl.innerHTML = filteredPhotos.map((p, idx) => {
+        const pos = p.image_url && (p.image_url.includes('mapagala') || p.image_url.includes('kayam-wewa'))
+          ? 'object-position: 50% 76%;'
+          : '';
+        return `
+        <figure class="gallery-item">
+          <button class="gallery-trigger" type="button" data-idx="${idx}" aria-label="Open ${escapeHtml(p.title)}">
+            <div class="photo-frame">
+              <img src="${escapeHtml(p.image_url)}" width="1920" height="1280" loading="lazy" style="${pos}" alt="${escapeHtml(p.alt_text)}">
+            </div>
+          </button>
+          <figcaption class="photo-caption">${escapeHtml(p.title)}</figcaption>
+        </figure>
+      `;
+      }).join('');
+
+      gridEl.querySelectorAll('.gallery-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => openLightbox(Number(btn.dataset.idx)));
+      });
+    }
+
+    function openLightbox(idx) {
+      currentIndex = idx;
+      const item = filteredPhotos[currentIndex];
+      if (!item) return;
+      lbImg.src = item.image_url;
+      lbImg.alt = item.alt_text;
+      lbTitle.textContent = item.title;
+      lbCaption.textContent = item.caption || item.category;
+      lb.hidden = false;
+      document.getElementById('lb-close').focus();
+    }
+
+    function closeLightbox() {
+      lb.hidden = true;
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => {
+      if (!filteredPhotos.length) return;
+      openLightbox((currentIndex - 1 + filteredPhotos.length) % filteredPhotos.length);
+    });
+    document.getElementById('lb-next').addEventListener('click', () => {
+      if (!filteredPhotos.length) return;
+      openLightbox((currentIndex + 1) % filteredPhotos.length);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
+      if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+    });
+
+    fetchBootstrap().then(({ gallery }) => {
+      allPhotos = gallery || [];
+      renderFilters();
+      renderGrid();
+    }).catch(() => {});
+  </script>
+  <script src="https://madebynexa.com/js/credit.js" defer></script>
+</body>
+</html>
