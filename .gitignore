@@ -6,7 +6,7 @@ booking-engine/vendor/
 booking-engine/node_modules/
 booking-engine/database/database.sqlite
 booking-engine/storage/logs/*.log
-images/
-video/
-dist-pages/
+/images/
+/video/
+/dist-pages/
 .DS_Store
