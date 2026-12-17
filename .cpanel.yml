@@ -1,9 +1,9 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/$USER/public_html/
+    - export DEPLOYPATH=/home/blitikqr/sigiriheavenvilla.com/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -R public/. $DEPLOYPATH
-    - export APPPATH=/home/$USER/app.sigiriheavenvilla.com/
+    - export APPPATH=/home/blitikqr/app.sigiriheavenvilla.com/
     - /bin/mkdir -p $APPPATH
     - /bin/cp -R booking-engine/. $APPPATH
