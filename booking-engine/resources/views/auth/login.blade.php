@@ -35,6 +35,10 @@
                 <label class="label">Password</label>
                 <input type="password" name="password" value="" required class="input">
             </div>
+            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+                <input type="checkbox" name="remember" value="1" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                <span>Keep me signed in for 30 days</span>
+            </label>
             <button type="submit" class="btn-primary w-full">Sign in</button>
         </form>
         <p class="text-center text-[11px] text-slate-400">Protected by Two-Factor Authentication (2FA)</p>
