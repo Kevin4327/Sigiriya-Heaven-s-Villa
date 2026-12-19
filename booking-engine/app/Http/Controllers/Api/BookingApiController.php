@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\SiteImageController;
 use App\Models\AppNotification;
 use App\Models\Booking;
+use App\Models\GalleryPhoto;
 use App\Models\Guest;
 use App\Models\Property;
 use App\Models\SiteImage;
@@ -55,6 +56,18 @@ class BookingApiController extends Controller
             ];
         }
 
+        $gallery = GalleryPhoto::where('property_id', $property->id)
+            ->orderByDesc('id')
+            ->get()
+            ->map(fn (GalleryPhoto $gp) => [
+                'category' => $gp->category,
+                'title' => $gp->title,
+                'caption' => $gp->caption ?: $gp->category,
+                'alt_text' => $gp->alt_text ?: $gp->title,
+                'image_url' => $gp->resolvedUrl(),
+            ])
+            ->values();
+
         return response()->json([
             'property' => [
                 'name' => $property->name,
@@ -66,6 +79,7 @@ class BookingApiController extends Controller
             ],
             'villas' => $suites,
             'page_images' => $pageImages,
+            'gallery' => $gallery,
         ]);
     }
 

@@ -100,6 +100,8 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/site-images', [SiteImageController::class, 'index'])->name('site-images.index');
         Route::put('/site-images/{siteImage}', [SiteImageController::class, 'update'])->name('site-images.update');
+        Route::post('/site-images/gallery', [SiteImageController::class, 'storeGalleryPhoto'])->name('site-images.gallery.store');
+        Route::delete('/site-images/gallery/{galleryPhoto}', [SiteImageController::class, 'destroyGalleryPhoto'])->name('site-images.gallery.destroy');
     });
 
     // Admin only

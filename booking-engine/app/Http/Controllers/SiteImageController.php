@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GalleryPhoto;
 use App\Models\Property;
 use App\Models\SiteImage;
 use Illuminate\Http\RedirectResponse;
@@ -39,6 +40,8 @@ class SiteImageController extends Controller
         ['explore-sigiriya', 'pidurangala', 'Explore — Pidurangala Rock', 'https://sigiriheavenvilla.com/images/property/pidurangala-rock.jpg', 'View of Sigiriya Rock from Pidurangala Rock', 62],
         ['explore-sigiriya', 'mapagala', 'Explore — Mapagala Fortress', 'https://sigiriheavenvilla.com/images/property/mapagala-fortress.jpg', 'Mapagala Fortress ancient boulders', 63],
         ['explore-sigiriya', 'kayam_wewa', 'Explore — Kayam Wewa', 'https://sigiriheavenvilla.com/images/property/kayam-wewa.jpg', 'Kayam Wewa lake with Sigiriya and Pidurangala rocks', 64],
+
+        ['gallery', 'hero', 'Gallery Page — Hero Banner', 'https://sigiriheavenvilla.com/images/property/villas-exterior-wide.jpg', 'Both private villas and shaded verandas at Sigiri Heaven Villa', 70],
     ];
 
     public static function ensureDefaults(Property $property): void
@@ -78,9 +81,54 @@ class SiteImageController extends Controller
             'cabana' => 'Outdoor Cabana Page',
             'dining' => 'Dining Page',
             'explore-sigiriya' => 'Explore Sigiriya Page',
+            'gallery' => 'Gallery Page',
         ];
 
-        return view('site-images.index', compact('property', 'images', 'pageLabels'));
+        $galleryPhotos = GalleryPhoto::where('property_id', $property->id)
+            ->orderByDesc('id')
+            ->get();
+
+        return view('site-images.index', compact('property', 'images', 'pageLabels', 'galleryPhotos'));
+    }
+
+    public function storeGalleryPhoto(Request $request): RedirectResponse
+    {
+        $property = Property::firstOrFail();
+
+        $data = $request->validate([
+            'category' => ['required', 'string', 'max:60'],
+            'title' => ['required', 'string', 'max:140'],
+            'caption' => ['nullable', 'string', 'max:255'],
+            'alt_text' => ['nullable', 'string', 'max:255'],
+            'image_file' => ['required', 'image', 'max:6144'],
+        ]);
+
+        $dir = public_path('uploads/gallery');
+        File::ensureDirectoryExists($dir);
+        $file = $request->file('image_file');
+        $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+        $file->move($dir, $filename);
+
+        GalleryPhoto::create([
+            'property_id' => $property->id,
+            'category' => $data['category'],
+            'title' => $data['title'],
+            'caption' => $data['caption'] ?? null,
+            'alt_text' => $data['alt_text'] ?: $data['title'],
+            'image_path' => 'uploads/gallery/' . $filename,
+        ]);
+
+        return back()->with('success', "Added \"{$data['title']}\" to the Photo Gallery.");
+    }
+
+    public function destroyGalleryPhoto(GalleryPhoto $galleryPhoto): RedirectResponse
+    {
+        if (str_starts_with($galleryPhoto->image_path, 'uploads/gallery/')) {
+            File::delete(public_path($galleryPhoto->image_path));
+        }
+        $galleryPhoto->delete();
+
+        return back()->with('success', 'Photo removed from gallery.');
     }
 
     public function update(Request $request, SiteImage $siteImage): RedirectResponse

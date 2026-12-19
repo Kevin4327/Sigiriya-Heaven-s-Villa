@@ -29,6 +29,9 @@ if ($raw !== false && $code >= 200 && $code < 300) {
         if (!empty($live['page_images'])) {
             $base['page_images'] = $live['page_images'];
         }
+        if (!empty($live['gallery']) && is_array($live['gallery'])) {
+            $base['gallery'] = array_merge($live['gallery'], $base['gallery'] ?? []);
+        }
         if (!empty($live['villas'])) {
             $liveBySlug = [];
             foreach ($live['villas'] as $lv) {
