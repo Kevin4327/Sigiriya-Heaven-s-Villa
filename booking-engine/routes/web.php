@@ -109,6 +109,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/connect', [SettingsController::class, 'connect'])->name('connect.index');
         Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
         Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
+        Route::post('/settings/sync-lkr', [SettingsController::class, 'syncLkrRate'])->name('settings.sync-lkr');
         Route::post('/settings/regenerate-key', [SettingsController::class, 'regenerateKey'])->name('settings.regenerate-key');
         Route::post('/settings/users', [SettingsController::class, 'storeUser'])->name('settings.users.store');
         Route::post('/settings/users/{user}/reset-2fa', [SettingsController::class, 'resetTwoFactor'])->name('settings.users.reset-2fa');

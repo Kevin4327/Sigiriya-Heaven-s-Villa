@@ -38,8 +38,17 @@
                     <input type="text" name="currency" value="{{ old('currency', $property->currency) }}" required class="input">
                 </div>
                 <div>
-                    <label class="label">USD &rarr; LKR Exchange Rate</label>
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="label">USD &rarr; LKR Exchange Rate</label>
+                        <button type="submit" form="sync-lkr-form" class="text-[11px] font-medium text-brand-600 hover:underline">Sync Live Rate</button>
+                    </div>
                     <input type="number" step="0.01" name="usd_to_lkr_rate" value="{{ old('usd_to_lkr_rate', $property->usd_to_lkr_rate ?? 300) }}" required class="input">
+                    <div class="mt-1 text-[11px] text-slate-400">
+                        Auto-syncs daily at 6:00 AM SLT
+                        @if (cache('fx_lkr_last_synced'))
+                            · Last synced: {{ cache('fx_lkr_last_synced') }}
+                        @endif
+                    </div>
                 </div>
                 <div>
                     <label class="label">Check-in Time</label>
@@ -72,6 +81,7 @@
             </div>
             <button type="submit" class="btn-primary">Save Settings</button>
         </form>
+        <form id="sync-lkr-form" method="POST" action="{{ route('settings.sync-lkr') }}" class="hidden">@csrf</form>
 
         <div class="space-y-6">
             <div class="card p-5 space-y-4">

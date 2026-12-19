@@ -8,3 +8,4 @@ Artisan::command('inspire', function () {
 });
 
 Schedule::command('ical:sync')->everyFifteenMinutes();
+Schedule::command('fx:sync-lkr')->dailyAt('06:00')->timezone('Asia/Colombo');

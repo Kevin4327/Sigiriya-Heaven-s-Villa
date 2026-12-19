@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Console\Commands\SyncUsdLkrRate;
 use App\Models\Property;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -51,6 +53,19 @@ class SettingsController extends Controller
         $property->update(['api_key' => 'nxb_live_' . Str::random(28)]);
 
         return back()->with('success', 'API key regenerated.');
+    }
+
+    public function syncLkrRate(): RedirectResponse
+    {
+        $rate = SyncUsdLkrRate::fetchLiveRate();
+        if ($rate === null) {
+            return back()->withErrors(['usd_to_lkr_rate' => 'Could not fetch live USD-LKR rate right now.']);
+        }
+
+        Property::query()->update(['usd_to_lkr_rate' => $rate]);
+        Cache::forever('fx_lkr_last_synced', now('Asia/Colombo')->format('Y-m-d H:i'));
+
+        return back()->with('success', "Live USD -> LKR rate updated to {$rate}.");
     }
 
     public function storeUser(Request $request): RedirectResponse
