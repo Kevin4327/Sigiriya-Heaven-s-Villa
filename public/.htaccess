@@ -8,7 +8,7 @@
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
   # Route public API endpoints to PHP bridge / static JSON on cPanel Apache
-  RewriteRule ^api/public/bootstrap/?$ /data/bootstrap.json [L]
+  RewriteRule ^api/public/bootstrap/?$ /api/bootstrap.php [L]
   RewriteRule ^api/public/availability/?$ /api/availability.php [L,QSA]
   RewriteRule ^api/public/bookings/?$ /api/bookings.php [L]
 </IfModule>

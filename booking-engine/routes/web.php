@@ -13,6 +13,7 @@ use App\Http\Controllers\PublicBookingController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\SiteImageController;
 use App\Http\Controllers\SuiteController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,7 +21,10 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-    Route::post('/demo-login', [AuthController::class, 'demoLogin'])->name('demo.login');
+    Route::get('/two-factor-challenge', [AuthController::class, 'showTwoFactorChallenge'])->name('two-factor.challenge');
+    Route::post('/two-factor-challenge', [AuthController::class, 'verifyTwoFactorChallenge'])->name('two-factor.challenge.post');
+    Route::get('/two-factor-setup', [AuthController::class, 'showTwoFactorSetup'])->name('two-factor.setup');
+    Route::post('/two-factor-setup', [AuthController::class, 'confirmTwoFactorSetup'])->name('two-factor.setup.post');
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
@@ -93,6 +97,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/email-templates', [EmailTemplateController::class, 'store'])->name('email-templates.store');
         Route::put('/email-templates/{template}', [EmailTemplateController::class, 'update'])->name('email-templates.update');
         Route::delete('/email-templates/{template}', [EmailTemplateController::class, 'destroy'])->name('email-templates.destroy');
+
+        Route::get('/site-images', [SiteImageController::class, 'index'])->name('site-images.index');
+        Route::put('/site-images/{siteImage}', [SiteImageController::class, 'update'])->name('site-images.update');
     });
 
     // Admin only
@@ -102,6 +109,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
         Route::post('/settings/regenerate-key', [SettingsController::class, 'regenerateKey'])->name('settings.regenerate-key');
         Route::post('/settings/users', [SettingsController::class, 'storeUser'])->name('settings.users.store');
+        Route::post('/settings/users/{user}/reset-2fa', [SettingsController::class, 'resetTwoFactor'])->name('settings.users.reset-2fa');
         Route::delete('/settings/users/{user}', [SettingsController::class, 'deleteUser'])->name('settings.users.destroy');
     });
 });

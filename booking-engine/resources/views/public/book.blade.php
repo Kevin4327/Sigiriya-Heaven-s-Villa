@@ -62,8 +62,16 @@
                                 <h2 class="mt-1.5 text-lg font-semibold text-slate-900">{{ $s->name }}</h2>
                             </div>
                             <div class="text-right">
+                                @if ($s->original_rate && $s->original_rate > $s->base_rate)
+                                    <div class="text-xs text-slate-400 line-through">{{ $property->formatMoney($s->original_rate) }}</div>
+                                @endif
                                 <div class="text-lg font-bold text-slate-900">{{ $property->formatMoney($s->base_rate) }}</div>
-                                <div class="text-xs text-slate-500">per night</div>
+                                <div class="text-xs text-slate-500">
+                                    LKR {{ number_format($s->effectiveLkrRate($property)) }} / night
+                                    @if ($s->discountPercent())
+                                        <span class="ml-1 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">-{{ $s->discountPercent() }}%</span>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                         <p class="mt-2 text-sm text-slate-600">{{ $s->description }}</p>

@@ -37,33 +37,7 @@
             </div>
             <button type="submit" class="btn-primary w-full">Sign in</button>
         </form>
-
-        <div class="relative flex items-center">
-            <div class="flex-grow border-t border-slate-200"></div>
-            <span class="mx-3 shrink text-xs text-slate-400">or</span>
-            <div class="flex-grow border-t border-slate-200"></div>
-        </div>
-
-        <div class="space-y-2">
-            <div class="text-center text-[11px] font-medium text-slate-500">Quick Demo Sign In by Role</div>
-            <div class="grid grid-cols-3 gap-2">
-                <form method="POST" action="{{ route('demo.login') }}">
-                    @csrf
-                    <input type="hidden" name="role" value="admin">
-                    <button type="submit" class="btn-secondary btn-sm w-full text-center">Admin<br><span class="text-[10px] text-slate-400">Full Access</span></button>
-                </form>
-                <form method="POST" action="{{ route('demo.login') }}">
-                    @csrf
-                    <input type="hidden" name="role" value="manager">
-                    <button type="submit" class="btn-secondary btn-sm w-full text-center">Manager<br><span class="text-[10px] text-slate-400">Ops &amp; Reports</span></button>
-                </form>
-                <form method="POST" action="{{ route('demo.login') }}">
-                    @csrf
-                    <input type="hidden" name="role" value="receptionist">
-                    <button type="submit" class="btn-secondary btn-sm w-full text-center">Front Desk<br><span class="text-[10px] text-slate-400">Check-in/out</span></button>
-                </form>
-            </div>
-        </div>
+        <p class="text-center text-[11px] text-slate-400">Protected by Two-Factor Authentication (2FA)</p>
     </div>
 </div>
 </body>

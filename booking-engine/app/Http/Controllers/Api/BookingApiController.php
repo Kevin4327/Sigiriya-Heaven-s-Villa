@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\SiteImageController;
 use App\Models\AppNotification;
 use App\Models\Booking;
 use App\Models\Guest;
 use App\Models\Property;
+use App\Models\SiteImage;
 use App\Models\SuiteType;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -14,6 +16,59 @@ use Illuminate\Http\Request;
 
 class BookingApiController extends Controller
 {
+    public function bootstrap(string $slug): JsonResponse
+    {
+        $property = Property::where('slug', $slug)->where('is_active', true)->firstOrFail();
+        SiteImageController::ensureDefaults($property);
+
+        $suites = SuiteType::where('property_id', $property->id)
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->map(function (SuiteType $suite) use ($property) {
+                return [
+                    'id' => $suite->id,
+                    'name' => $suite->name,
+                    'slug' => $suite->slug,
+                    'category' => $suite->category,
+                    'description' => $suite->description,
+                    'image_url' => $suite->imageUrl(),
+                    'bed_config' => $suite->bed_config,
+                    'size_sqm' => $suite->size_sqm,
+                    'max_adults' => $suite->max_adults,
+                    'max_children' => $suite->max_children,
+                    'amenities' => $suite->amenities ?? [],
+                    'nightly_rate' => (float) $suite->base_rate,
+                    'original_rate' => $suite->original_rate !== null ? (float) $suite->original_rate : null,
+                    'nightly_rate_lkr' => $suite->effectiveLkrRate($property),
+                    'original_rate_lkr' => $suite->effectiveOriginalLkrRate($property),
+                    'discount_percent' => $suite->discountPercent(),
+                    'discount_label' => $suite->discount_label,
+                ];
+            });
+
+        $pageImages = [];
+        foreach (SiteImage::where('property_id', $property->id)->orderBy('sort_order')->get() as $img) {
+            $pageImages["{$img->page_key}:{$img->slot_key}"] = [
+                'url' => $img->resolvedUrl(),
+                'alt' => $img->alt_text,
+            ];
+        }
+
+        return response()->json([
+            'property' => [
+                'name' => $property->name,
+                'slug' => $property->slug,
+                'currency' => $property->currency,
+                'usd_to_lkr_rate' => (float) ($property->usd_to_lkr_rate ?? 300),
+                'check_in_time' => $property->check_in_time,
+                'check_out_time' => $property->check_out_time,
+            ],
+            'villas' => $suites,
+            'page_images' => $pageImages,
+        ]);
+    }
+
     public function availability(Request $request, string $slug): JsonResponse
     {
         $property = Property::where('slug', $slug)->where('is_active', true)->firstOrFail();
@@ -50,6 +105,11 @@ class BookingApiController extends Controller
                     'max_children' => $suite->max_children,
                     'amenities' => $suite->amenities ?? [],
                     'nightly_rate' => (float) $suite->base_rate,
+                    'original_rate' => $suite->original_rate !== null ? (float) $suite->original_rate : null,
+                    'nightly_rate_lkr' => $suite->effectiveLkrRate($property),
+                    'original_rate_lkr' => $suite->effectiveOriginalLkrRate($property),
+                    'discount_percent' => $suite->discountPercent(),
+                    'discount_label' => $suite->discount_label,
                     'nights' => $nights,
                     'tax_amount' => $tax,
                     'total_amount' => $subtotal + $tax,

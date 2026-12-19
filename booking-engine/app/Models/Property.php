@@ -17,6 +17,7 @@ class Property extends Model
         'address',
         'timezone',
         'currency',
+        'usd_to_lkr_rate',
         'check_in_time',
         'check_out_time',
         'tax_percent',
@@ -30,6 +31,7 @@ class Property extends Model
     {
         return [
             'tax_percent' => 'decimal:2',
+            'usd_to_lkr_rate' => 'decimal:2',
             'is_active' => 'boolean',
         ];
     }

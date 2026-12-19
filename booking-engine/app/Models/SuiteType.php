@@ -17,6 +17,10 @@ class SuiteType extends Model
         'description',
         'image_path',
         'base_rate',
+        'original_rate',
+        'base_rate_lkr',
+        'original_rate_lkr',
+        'discount_label',
         'max_adults',
         'max_children',
         'bed_config',
@@ -31,9 +35,41 @@ class SuiteType extends Model
     {
         return [
             'base_rate' => 'decimal:2',
+            'original_rate' => 'decimal:2',
+            'base_rate_lkr' => 'decimal:2',
+            'original_rate_lkr' => 'decimal:2',
             'amenities' => 'array',
             'is_active' => 'boolean',
         ];
+    }
+
+    public function effectiveLkrRate(?Property $property = null): float
+    {
+        if ($this->base_rate_lkr !== null && (float) $this->base_rate_lkr > 0) {
+            return round((float) $this->base_rate_lkr, 0);
+        }
+        $fx = (float) (($property ?? $this->property)?->usd_to_lkr_rate ?? 300);
+        return round((float) $this->base_rate * $fx, 0);
+    }
+
+    public function effectiveOriginalLkrRate(?Property $property = null): ?float
+    {
+        if ($this->original_rate_lkr !== null && (float) $this->original_rate_lkr > 0) {
+            return round((float) $this->original_rate_lkr, 0);
+        }
+        if ($this->original_rate !== null && (float) $this->original_rate > 0) {
+            $fx = (float) (($property ?? $this->property)?->usd_to_lkr_rate ?? 300);
+            return round((float) $this->original_rate * $fx, 0);
+        }
+        return null;
+    }
+
+    public function discountPercent(): ?int
+    {
+        if ($this->original_rate !== null && (float) $this->original_rate > (float) $this->base_rate && (float) $this->base_rate > 0) {
+            return (int) round((1 - ((float) $this->base_rate / (float) $this->original_rate)) * 100);
+        }
+        return null;
     }
 
     public function property(): BelongsTo

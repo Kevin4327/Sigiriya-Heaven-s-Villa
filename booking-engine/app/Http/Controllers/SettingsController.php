@@ -32,6 +32,7 @@ class SettingsController extends Controller
             'address' => ['nullable', 'string', 'max:255'],
             'timezone' => ['required', 'string', 'max:64'],
             'currency' => ['required', 'string', 'max:8'],
+            'usd_to_lkr_rate' => ['required', 'numeric', 'min:100', 'max:2000'],
             'check_in_time' => ['required', 'string', 'max:10'],
             'check_out_time' => ['required', 'string', 'max:10'],
             'tax_percent' => ['required', 'numeric', 'min:0', 'max:50'],
@@ -78,6 +79,17 @@ class SettingsController extends Controller
         }
         $user->delete();
         return back()->with('success', 'Staff account removed.');
+    }
+
+    public function resetTwoFactor(User $user): RedirectResponse
+    {
+        $user->update([
+            'two_factor_secret' => null,
+            'two_factor_recovery_codes' => null,
+            'two_factor_confirmed_at' => null,
+        ]);
+
+        return back()->with('success', "2FA reset for {$user->email}. They will be prompted to scan a new QR code on next sign-in.");
     }
 
     public function connect(): View

@@ -38,6 +38,10 @@
                     <input type="text" name="currency" value="{{ old('currency', $property->currency) }}" required class="input">
                 </div>
                 <div>
+                    <label class="label">USD &rarr; LKR Exchange Rate</label>
+                    <input type="number" step="0.01" name="usd_to_lkr_rate" value="{{ old('usd_to_lkr_rate', $property->usd_to_lkr_rate ?? 300) }}" required class="input">
+                </div>
+                <div>
                     <label class="label">Check-in Time</label>
                     <input type="text" name="check_in_time" value="{{ old('check_in_time', $property->check_in_time) }}" required class="input">
                 </div>
@@ -89,13 +93,21 @@
                                 <div class="font-semibold text-slate-900">{{ $st->name }}</div>
                                 <div class="text-slate-500">{{ $st->email }} · <span class="font-medium text-brand-700">{{ $st->roleLabel() }}</span></div>
                             </div>
-                            @if ($st->id !== auth()->id())
-                                <form method="POST" action="{{ route('settings.users.destroy', $st) }}" onsubmit="return confirm('Remove this staff user?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-rose-600 hover:underline">Remove</button>
-                                </form>
-                            @endif
+                            <div class="flex items-center gap-2">
+                                @if ($st->hasTwoFactorEnabled())
+                                    <form method="POST" action="{{ route('settings.users.reset-2fa', $st) }}" onsubmit="return confirm('Reset 2FA for {{ $st->email }}?')">
+                                        @csrf
+                                        <button type="submit" class="text-amber-700 hover:underline">Reset 2FA</button>
+                                    </form>
+                                @endif
+                                @if ($st->id !== auth()->id())
+                                    <form method="POST" action="{{ route('settings.users.destroy', $st) }}" onsubmit="return confirm('Remove this staff user?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-rose-600 hover:underline">Remove</button>
+                                    </form>
+                                @endif
+                            </div>
                         </div>
                     @endforeach
                 </div>

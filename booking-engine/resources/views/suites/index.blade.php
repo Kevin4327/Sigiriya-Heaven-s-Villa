@@ -26,8 +26,16 @@
                                     <h2 class="mt-1.5 text-base font-semibold text-slate-900">{{ $s->name }}</h2>
                                 </div>
                                 <div class="text-right">
+                                    @if ($s->original_rate && $s->original_rate > $s->base_rate)
+                                        <div class="text-xs text-slate-400 line-through">{{ $property->formatMoney($s->original_rate) }}</div>
+                                    @endif
                                     <div class="text-base font-bold text-slate-900">{{ $property->formatMoney($s->base_rate) }}</div>
-                                    <div class="text-[11px] text-slate-500">per night</div>
+                                    <div class="text-[11px] text-slate-500">
+                                        LKR {{ number_format($s->effectiveLkrRate($property)) }}
+                                        @if ($s->discountPercent())
+                                            <span class="ml-1 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">-{{ $s->discountPercent() }}%</span>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
                             <p class="mt-2 text-xs text-slate-600">{{ $s->description }}</p>
@@ -57,9 +65,27 @@
                                 <input type="hidden" name="max_children" value="{{ $s->max_children }}">
                                 <input type="hidden" name="bed_config" value="{{ $s->bed_config }}">
                                 <input type="hidden" name="description" value="{{ $s->description }}">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="label">Selling Price ({{ $property->currency }})</label>
+                                        <input type="number" step="0.01" name="base_rate" value="{{ $s->base_rate }}" required class="input">
+                                    </div>
+                                    <div>
+                                        <label class="label">Cutoff / Original ({{ $property->currency }})</label>
+                                        <input type="number" step="0.01" name="original_rate" value="{{ $s->original_rate }}" placeholder="Optional" class="input">
+                                    </div>
+                                    <div>
+                                        <label class="label">Selling Price (LKR)</label>
+                                        <input type="number" step="1" name="base_rate_lkr" value="{{ $s->base_rate_lkr }}" placeholder="Auto ({{ number_format($s->effectiveLkrRate($property)) }})" class="input">
+                                    </div>
+                                    <div>
+                                        <label class="label">Cutoff / Original (LKR)</label>
+                                        <input type="number" step="1" name="original_rate_lkr" value="{{ $s->original_rate_lkr }}" placeholder="Optional" class="input">
+                                    </div>
+                                </div>
                                 <div>
-                                    <label class="label">Nightly Rate ({{ $property->currency }})</label>
-                                    <input type="number" step="0.01" name="base_rate" value="{{ $s->base_rate }}" required class="input">
+                                    <label class="label">Discount Badge (Optional)</label>
+                                    <input type="text" name="discount_label" value="{{ $s->discount_label }}" placeholder="e.g. 20% OFF or Early Bird" class="input">
                                 </div>
                                 <div>
                                     <label class="label">Upload / Replace Photo</label>

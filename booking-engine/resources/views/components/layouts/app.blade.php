@@ -51,6 +51,7 @@
             ['route' => 'reports.index', 'match' => 'reports.*', 'label' => 'Reports', 'roles' => ['admin','manager'], 'icon' => 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z'],
         ],
         'Platform & Site' => [
+            ['route' => 'site-images.index', 'match' => 'site-images.*', 'label' => 'Website Images', 'roles' => ['admin','manager'], 'icon' => 'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z'],
             ['route' => 'channels.index', 'match' => 'channels.*', 'label' => 'Booking.com & Airbnb', 'roles' => ['admin','manager'], 'icon' => 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15'],
             ['route' => 'email-templates.index', 'match' => 'email-templates.*', 'label' => 'Email Templates', 'roles' => ['admin','manager'], 'icon' => 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'],
             ['route' => 'connect.index', 'match' => 'connect.*', 'label' => 'Frontend API', 'roles' => ['admin'], 'icon' => 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1'],
@@ -252,6 +253,17 @@
         </header>
 
         <main class="flex-1 overflow-y-auto p-4 sm:p-6">
+            @if (session('recovery_codes'))
+                <div class="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+                    <div class="font-semibold">Two-Factor Authentication Enabled — Save Your Recovery Codes</div>
+                    <p class="mt-1 text-xs text-amber-800">Store these one-time recovery codes in a safe place in case you lose access to your authenticator app:</p>
+                    <div class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
+                        @foreach (session('recovery_codes') as $rc)
+                            <code class="rounded bg-white px-2 py-1 border border-amber-200 text-center select-all">{{ $rc }}</code>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
             @if (session('success'))
                 <div class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
                     {{ session('success') }}
