@@ -14,7 +14,7 @@ use Illuminate\View\View;
 class SiteImageController extends Controller
 {
     public const DEFAULT_SLOTS = [
-        ['home', 'hero_image', 'Home — Hero Image', 'https://sigiriheavenvilla.com/images/property/hero-sigiriya-rock-hd.jpg', 'Sigiriya Lion Rock rising above the lush green forest canopy', 1],
+        ['home', 'hero_image', 'Home — Hero Image', 'https://sigiriheavenvilla.com/images/property/hero-sigiriya-rock-2k.jpg', 'Sigiriya Lion Rock rising above the lush green forest canopy', 1],
         ['home', 'villa_01_card', 'Home — Villa 01 Card', 'https://sigiriheavenvilla.com/images/property/villa-01-bedroom.jpg', 'Air-conditioned bedroom in Villa 01 at Sigiri Heaven Villa', 2],
         ['home', 'villa_02_card', 'Home — Villa 02 Card', 'https://sigiriheavenvilla.com/images/property/villa-02-bedroom.jpg', 'Private bedroom in Villa 02 at Sigiri Heaven Villa', 3],
         ['home', 'cabana_card', 'Home — Outdoor Cabana Card', 'https://sigiriheavenvilla.com/images/property/cabana-garden-wide.jpg', 'Thatched outdoor cabana in the garden at Sigiri Heaven Villa', 4],
