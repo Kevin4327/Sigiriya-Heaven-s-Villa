@@ -119,6 +119,17 @@
                 <input type="hidden" name="check_out" value="{{ $checkOut }}">
                 <input type="hidden" name="adults" value="{{ $adults }}">
 
+                <div class="sm:col-span-2 rounded-lg border border-brand-200 bg-brand-50/50 p-3">
+                    <label class="flex items-start gap-2.5 cursor-pointer text-sm">
+                        <input type="hidden" name="include_breakfast" value="0">
+                        <input type="checkbox" name="include_breakfast" value="1" checked class="mt-0.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                        <span>
+                            <strong class="text-slate-900">Include Daily Breakfast (+$3 USD / night)</strong>
+                            <span class="block text-xs text-slate-600">Default rate includes breakfast ($45/night). Uncheck for room only ($42/night).</span>
+                        </span>
+                    </label>
+                </div>
+
                 <div>
                     <label class="label">Full Name *</label>
                     <input type="text" name="full_name" required class="input" placeholder="Your full name">

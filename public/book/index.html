@@ -122,8 +122,17 @@
             </fieldset>
 
             <fieldset style="border: 0; padding: 0; margin: 0 0 var(--space-2xl);">
-              <legend class="opens" style="width: 100%; font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); margin-bottom: var(--space-md);">4. Optional Services &amp; Dining Requests</legend>
-              <p style="margin-bottom: var(--space-md);">All add-ons are submitted as requests. Availability and pricing are confirmed by the property.</p>
+              <legend class="opens" style="width: 100%; font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); margin-bottom: var(--space-md);">4. Breakfast, Services &amp; Dining Requests</legend>
+              <div class="well" style="padding: var(--space-md); margin-bottom: var(--space-md); border: 1.5px solid var(--color-accent);">
+                <label style="display: flex; align-items: start; gap: var(--space-sm); cursor: pointer;">
+                  <input type="checkbox" id="include-breakfast" name="include_breakfast" checked style="margin-top: 4px; width: 20px; height: 20px;">
+                  <span>
+                    <strong>Include Daily Breakfast (+$3 USD / night)</strong>
+                    <span class="photo-caption" style="display: block;">Checked by default ($45/night with breakfast · uncheck for $42/night room only).</span>
+                  </span>
+                </label>
+              </div>
+              <p style="margin-bottom: var(--space-md);">Other add-ons are submitted as requests. Availability and pricing are confirmed by the property.</p>
               <div id="service-options" style="display: grid; gap: var(--space-md);"></div>
               <div class="field" style="margin-top: var(--space-md);">
                 <label class="field-label" for="restaurant-select">Preferred restaurant (optional request)</label>
@@ -297,10 +306,12 @@
       }
       document.getElementById('sum-services').textContent = chosen.length ? chosen.join(', ') : 'None';
 
-      if (villa && villa.nightly_rate !== null && nights > 0 && chosen.length === 0) {
-        document.getElementById('sum-price').textContent = `${villa.currency} ${(villa.nightly_rate * nights).toFixed(2)} (room only)`;
-      } else if (villa && villa.nightly_rate !== null && nights > 0) {
-        document.getElementById('sum-price').textContent = `${villa.currency} ${(villa.nightly_rate * nights).toFixed(2)} + unpriced requests`;
+      const withBreakfast = document.getElementById('include-breakfast')?.checked ?? true;
+      if (villa && villa.nightly_rate !== null && nights > 0) {
+        const nightly = Number(villa.nightly_rate) + (withBreakfast ? 3 : 0);
+        const total = nightly * nights;
+        const label = withBreakfast ? 'incl. breakfast' : 'room only';
+        document.getElementById('sum-price').textContent = `USD ${total.toFixed(2)} ($${nightly.toFixed(0)}/night · ${label})${chosen.length ? ' + service requests' : ''}`;
       } else {
         document.getElementById('sum-price').textContent = 'Confirmed by property on review';
       }
@@ -428,6 +439,7 @@
       updateSummary();
     });
     document.getElementById('restaurant-select').addEventListener('change', updateSummary);
+    document.getElementById('include-breakfast')?.addEventListener('change', updateSummary);
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -454,6 +466,7 @@
         dietary_requirements: document.getElementById('dietary').value,
         special_requests: document.getElementById('special-requests').value,
         restaurant_id: document.getElementById('restaurant-select').value || null,
+        include_breakfast: document.getElementById('include-breakfast')?.checked ?? true,
         services: [...state.selectedServices.values()]
       };
 

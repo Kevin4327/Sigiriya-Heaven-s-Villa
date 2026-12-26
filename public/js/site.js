@@ -47,34 +47,39 @@ export function mountCurrencySwitcher() {
 
 export function formatVillaPriceHtml(villa, fxRate = 300) {
   if (!villa) return '';
-  const usd = Number(villa.nightly_rate || 0);
-  if (usd <= 0 && !Number(villa.nightly_rate_lkr || 0)) {
+  const roomOnlyUsd = Number(villa.nightly_rate || 0);
+  if (roomOnlyUsd <= 0 && !Number(villa.nightly_rate_lkr || 0)) {
     return '<span class="price-alt">Rate confirmed on enquiry</span>';
   }
+  const breakfastUsd = 3;
+  const withBreakfastUsd = roomOnlyUsd + breakfastUsd;
   const curr = getCurrency();
   const origUsd = villa.original_rate != null ? Number(villa.original_rate) : null;
-  const lkr = villa.nightly_rate_lkr != null ? Number(villa.nightly_rate_lkr) : Math.round(usd * fxRate);
+  const withBreakfastLkr = Math.round(withBreakfastUsd * fxRate);
+  const roomOnlyLkr = villa.nightly_rate_lkr != null ? Number(villa.nightly_rate_lkr) : Math.round(roomOnlyUsd * fxRate);
   const origLkr = villa.original_rate_lkr != null
     ? Number(villa.original_rate_lkr)
     : (origUsd ? Math.round(origUsd * fxRate) : null);
 
-  const hasDiscount = origUsd && origUsd > usd;
-  const pct = villa.discount_percent || (hasDiscount ? Math.round((1 - usd / origUsd) * 100) : null);
+  const hasDiscount = origUsd && origUsd > withBreakfastUsd;
+  const pct = villa.discount_percent || (hasDiscount ? Math.round((1 - withBreakfastUsd / origUsd) * 100) : null);
   const badgeText = villa.discount_label || (pct ? `${pct}% OFF` : '');
 
-  const primary = curr === 'LKR' ? `LKR ${lkr.toLocaleString('en-US')}` : `$${usd % 1 === 0 ? usd.toFixed(0) : usd.toFixed(2)}`;
-  const secondary = curr === 'LKR' ? `≈ $${usd % 1 === 0 ? usd.toFixed(0) : usd.toFixed(2)} USD` : `≈ LKR ${lkr.toLocaleString('en-US')}`;
+  const fmtUsd = (val) => `$${val % 1 === 0 ? val.toFixed(0) : val.toFixed(2)}`;
+  const primary = curr === 'LKR' ? `LKR ${withBreakfastLkr.toLocaleString('en-US')}` : fmtUsd(withBreakfastUsd);
+  const secondary = curr === 'LKR' ? `≈ ${fmtUsd(withBreakfastUsd)} USD` : `≈ LKR ${withBreakfastLkr.toLocaleString('en-US')}`;
+  const roomOnlyLabel = curr === 'LKR' ? `LKR ${roomOnlyLkr.toLocaleString('en-US')}` : fmtUsd(roomOnlyUsd);
   const cutoff = hasDiscount
-    ? (curr === 'LKR' ? `LKR ${Number(origLkr).toLocaleString('en-US')}` : `$${origUsd % 1 === 0 ? origUsd.toFixed(0) : origUsd.toFixed(2)}`)
+    ? (curr === 'LKR' ? `LKR ${Number(origLkr).toLocaleString('en-US')}` : fmtUsd(origUsd))
     : null;
 
   return `
     <div class="price-line">
       ${cutoff ? `<span class="price-cutoff">${cutoff}</span>` : ''}
       <strong class="price-current">${primary}</strong>
-      <span class="price-unit">/ night</span>
+      <span class="price-unit">/ night · Breakfast included</span>
       ${badgeText ? `<span class="price-discount-badge">${escapeHtml(badgeText)}</span>` : ''}
-      <span class="price-alt">${secondary}</span>
+      <span class="price-alt">${secondary} · Room only: ${roomOnlyLabel}</span>
     </div>
   `;
 }

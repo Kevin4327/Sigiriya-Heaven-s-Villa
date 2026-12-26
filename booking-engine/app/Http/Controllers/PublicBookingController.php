@@ -61,6 +61,7 @@ class PublicBookingController extends Controller
             'id_type' => ['nullable', 'in:passport,national_id,driving_license,other'],
             'id_number' => ['nullable', 'string', 'max:100'],
             'preferences' => ['nullable', 'string', 'max:255'],
+            'include_breakfast' => ['nullable', 'boolean'],
             'special_requests' => ['nullable', 'string', 'max:1000'],
         ]);
 
@@ -86,10 +87,15 @@ class PublicBookingController extends Controller
             ]
         );
 
+        $includeBreakfast = $request->boolean('include_breakfast', true);
+        $nightlyRate = (float) $suite->base_rate + ($includeBreakfast ? 3.00 : 0.00);
         $nights = max(1, Carbon::parse($data['check_in'])->diffInDays(Carbon::parse($data['check_out'])));
-        $subtotal = $suite->base_rate * $nights;
+        $subtotal = $nightlyRate * $nights;
         $tax = round($subtotal * ($property->tax_percent / 100), 2);
         $total = $subtotal + $tax;
+
+        $mealNote = $includeBreakfast ? '[Breakfast Included (+$3/night)]' : '[Room Only (No Breakfast)]';
+        $reqNotes = trim($mealNote . (! empty($data['special_requests']) ? "\n" . $data['special_requests'] : ''));
 
         $booking = Booking::create([
             'reference' => Booking::generateReference(),
@@ -104,12 +110,12 @@ class PublicBookingController extends Controller
             'children' => $data['children'] ?? 0,
             'status' => 'pending',
             'source' => 'website',
-            'nightly_rate' => $suite->base_rate,
+            'nightly_rate' => $nightlyRate,
             'tax_amount' => $tax,
             'total_amount' => $total,
             'paid_amount' => 0,
             'payment_status' => 'unpaid',
-            'special_requests' => $data['special_requests'] ?? null,
+            'special_requests' => $reqNotes,
         ]);
 
         $booking->logAction('created', 'Submitted via public website booking form');

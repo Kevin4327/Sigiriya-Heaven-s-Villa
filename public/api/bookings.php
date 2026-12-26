@@ -89,6 +89,7 @@ $payload = [
         'phone' => $guestPhone,
         'country' => $input['guest_country'] ?? null,
     ],
+    'include_breakfast' => array_key_exists('include_breakfast', $input) ? (bool) $input['include_breakfast'] : true,
     'special_requests' => implode("\n\n", $notes) ?: null,
 ];
 
