@@ -1,1 +1,645 @@
-{"settings":{"property_name":"Sigiri Heaven Villa","address":"106/A Kalapuraya, Sigiriya, Sri Lanka","phone":"+94 76 916 7308","email":"reservations@sigiriheavenvilla.com","maps_url":"https://maps.app.goo.gl/wRv5DfML21RBdeH9A","booking_url":"https://www.booking.com/hotel/lk/sigiri-heaven-villa.html","google_rating":"4.9","google_review_count":"30","google_rating_checked":"2026-12","booking_mode":"request","check_in_time":"From 12:00 PM","check_out_time":"6:00 AM – 11:00 AM","timezone":"Asia/Colombo","cabana_note":"Available to staying guests to sit, unwind, and enjoy the outdoor setting. Reservation and dining service details confirmed by the host."},"villas":[{"id":1,"slug":"villa-01","name":"Villa 01","subtitle":"Private garden-view villa with air conditioning & veranda","description":"One of two private villas at Sigiri Heaven Villa in Kalapuraya, approx. 1.2 km from Sigiriya Rock Fortress. Air-conditioned and soundproofed with an extra-long double bed, private hot-shower bathroom, and shaded veranda.","max_occupancy":2,"bed_configuration":"Extra-long double bed","bathroom_details":"Private en-suite bathroom with hot shower, bidet & free toiletries","air_conditioning":"Air conditioning & soundproofing","outdoor_area":"Private veranda / terrace with garden view","facilities_json":"[\"Air conditioning\",\"Free WiFi\",\"Private bathroom with hot shower\",\"Veranda with garden view\",\"Refrigerator & electric kettle\",\"Work desk & seating area\",\"Free private parking\"]","nightly_rate":null,"currency":"USD","rate_note":"Nightly rate confirmed upon enquiry","min_stay":1,"is_active":1,"sort_order":1,"updated_at":"2026-12-20 05:04:18","facilities":["Air conditioning","Free WiFi","Private bathroom with hot shower","Veranda with garden view","Refrigerator & electric kettle","Work desk & seating area","Free private parking"],"images":[{"id":1,"villa_id":1,"image_url":"/images/property/villa-01-bedroom.jpg","alt_text":"Private double bedroom in Villa 01 with yellow bed runner and natural daylight","caption":"Villa 01 bedroom at Sigiriya’s Heaven Villa","is_primary":1,"sort_order":1},{"id":2,"villa_id":1,"image_url":"/images/property/villa-bathroom.jpg","alt_text":"Private en-suite bathroom in Villa 01","caption":"En-suite bathroom","is_primary":0,"sort_order":2}]},{"id":2,"slug":"villa-02","name":"Villa 02","subtitle":"Private garden-view villa with air conditioning & veranda","description":"Our second standalone villa at Sigiriya’s Heaven Villa, offered separately from Villa 01. Features air conditioning, soundproofing, extra-long double bed, free WiFi, and a quiet garden-view veranda.","max_occupancy":2,"bed_configuration":"Extra-long double bed","bathroom_details":"Private en-suite bathroom with hot shower, bidet & free toiletries","air_conditioning":"Air conditioning & soundproofing","outdoor_area":"Private veranda / terrace with garden view","facilities_json":"[\"Air conditioning\",\"Free WiFi\",\"Private bathroom with hot shower\",\"Veranda with garden view\",\"Refrigerator & electric kettle\",\"Work desk & seating area\",\"Free private parking\"]","nightly_rate":null,"currency":"USD","rate_note":"Nightly rate confirmed upon enquiry","min_stay":1,"is_active":1,"sort_order":2,"updated_at":"2026-12-20 05:04:18","facilities":["Air conditioning","Free WiFi","Private bathroom with hot shower","Veranda with garden view","Refrigerator & electric kettle","Work desk & seating area","Free private parking"],"images":[{"id":3,"villa_id":2,"image_url":"/images/property/villa-02-bedroom.jpg","alt_text":"Private double bedroom in Villa 02 with red bed runner, mosquito net, and air conditioning","caption":"Villa 02 bedroom at Sigiriya’s Heaven Villa","is_primary":1,"sort_order":1},{"id":4,"villa_id":2,"image_url":"/images/property/villas-exterior-sunlit.jpg","alt_text":"Veranda seating outside the two private villas","caption":"Private veranda seating","is_primary":0,"sort_order":2}]}],"services":[{"id":1,"slug":"cookery-demonstration","name":"Sri Lankan Cookery Demonstration","category":"experience","description":"Hosted at the property. Experience traditional Sri Lankan food preparation, local ingredients, and cooking traditions. Availability, group size, and pricing are confirmed by the property.","price":null,"is_price_confirmed":0,"is_request_only":1,"is_enabled":1,"advance_notice":"Request in advance during booking","internal_notes":"","sort_order":1},{"id":2,"slug":"safari-arrangement","name":"Safari Arrangement","category":"experience","description":"The property team can coordinate safari transport and local operator arrangements in the region, subject to availability and confirmation.","price":null,"is_price_confirmed":0,"is_request_only":1,"is_enabled":1,"advance_notice":"Advance request recommended","internal_notes":"","sort_order":2},{"id":3,"slug":"breakfast","name":"Breakfast at the Property","category":"dining","description":"Prepared by arrangement. Guests are encouraged to share dietary requirements and preferred breakfast timings in advance.","price":null,"is_price_confirmed":0,"is_request_only":1,"is_enabled":1,"advance_notice":"By prior arrangement","internal_notes":"","sort_order":3},{"id":4,"slug":"lunch","name":"Lunch at the Property","category":"dining","description":"Available on request when communicated in advance so ingredients can be prepared fresh.","price":null,"is_price_confirmed":0,"is_request_only":1,"is_enabled":1,"advance_notice":"Advance notice required","internal_notes":"","sort_order":4},{"id":5,"slug":"dinner","name":"Dinner at the Property","category":"dining","description":"Traditional Sri Lankan dinner arranged on request. Menu and pricing are confirmed directly by the property.","price":null,"is_price_confirmed":0,"is_request_only":1,"is_enabled":1,"advance_notice":"Advance notice required","internal_notes":"","sort_order":5}],"restaurants":[{"id":1,"name":"Sigiriya’s Heaven Villa Restaurant & Cabana","cuisine":"Sri Lankan, Asian, Indian & Chinese","distance_note":"On-site at the property","arrangement_type":"Breakfast, lunch, dinner & high tea by arrangement","description":"Family-friendly on-site restaurant and outdoor cabana dining serving local Sri Lankan, Asian, Indian, and Chinese cuisines, prepared fresh to order.","image_url":"/images/property/dining-sri-lankan-curry.jpg","is_enabled":1,"sort_order":1}],"attractions":[{"id":1,"slug":"sigiriya-rock-fortress","name":"Sigiriya Rock Fortress","category":"Heritage Landmark","summary":"The 5th-century citadel and palace complex rising above the surrounding forest, known for its water gardens, frescoes, Lion’s Paws terrace, and panoramic summit.","visitor_notes":"Begin early in the morning to avoid midday heat and allow ample time for the gardens and climb.","map_url":"https://www.google.com/maps/search/?api=1&query=Sigiriya+Rock+Fortress+Sri+Lanka","distance_note":"Approx. 1.2 km (0.7 miles) from the property","image_url":"/images/property/sigiriya-rock-fortress.jpg","sort_order":1},{"id":2,"slug":"pidurangala-rock","name":"Pidurangala Rock","category":"Viewpoint & Temple","summary":"The neighbouring rock formation north of Sigiriya, visited at sunrise and sunset for its direct view facing Sigiriya Rock Fortress.","visitor_notes":"Passes through an active Buddhist temple; modest attire, sturdy footwear for the rugged upper boulders, and respectful conduct are required.","map_url":"https://www.google.com/maps/search/?api=1&query=Pidurangala+Rock+Sigiriya+Sri+Lanka","distance_note":"Walking route & exact distance to be confirmed with host","image_url":"/images/property/pidurangala-rock.jpg","sort_order":2},{"id":3,"slug":"mapagala-fortress","name":"Mapagala Fortress","category":"Archaeological Site & Sunset","summary":"Ancient cyclopean stone walls set in a quieter part of the Sigiriya landscape, valued by travellers looking for a calm sunset viewpoint away from the busiest paths.","visitor_notes":"Confirm current access and sunset conditions with the property team before setting out.","map_url":"https://www.google.com/maps/search/?api=1&query=Mapagala+Fortress+Sigiriya+Sri+Lanka","distance_note":"Local access route confirmed on arrival","image_url":"/images/property/mapagala-fortress.jpg","sort_order":3},{"id":4,"slug":"kayam-wewa-lakes","name":"Kayam Wewa & Nearby Lakes","category":"Lakes & Village Landscape","summary":"Quiet irrigation tanks and waterholes around Sigiriya where village life, birdlife, and reflections of the surrounding forest create a peaceful setting for photography.","visitor_notes":"Observe any wildlife from a safe, respectful distance. Local spelling and pin can be confirmed with the host.","map_url":"https://www.google.com/maps/search/?api=1&query=Sigiriya+Wewa+Sri+Lanka","distance_note":"Local directions provided by the villa","image_url":"/images/property/kayam-wewa.jpg","sort_order":4}],"reviews":[{"id":1,"quote":"“The sweetest and kindest woman!”","attribution":"Guest review mentioning host Nisha","platform":"Booking.com","source_url":"https://www.booking.com/hotel/lk/sigiri-heaven-villa.html","reviewer_name":"","display_order":1,"is_enabled":1},{"id":2,"quote":"“The food on site is absolutely delicious!”","attribution":"Guest review","platform":"Booking.com","source_url":"https://www.booking.com/hotel/lk/sigiri-heaven-villa.html","reviewer_name":"","display_order":2,"is_enabled":1},{"id":3,"quote":"“A lovely little guesthouse in a peaceful area”","attribution":"Guest review","platform":"Booking.com","source_url":"https://www.booking.com/hotel/lk/sigiri-heaven-villa.html","reviewer_name":"","display_order":3,"is_enabled":1}],"gallery":[{"id":1,"category":"Property & Gardens","title":"Two Private Villas Exterior","caption":"Sunlit garden view of both private villas and verandas","alt_text":"Exterior of the two private villas with shaded verandas","image_url":"/images/property/villas-exterior-sunlit.jpg","credit_html":"","sort_order":1,"is_visible":1},{"id":2,"category":"Property & Gardens","title":"Property Entrance","caption":"Sigiri Heaven Villa entrance gate in Kalapuraya","alt_text":"Entrance sign at Sigiri Heaven Villa","image_url":"/images/property/property-entrance-sign.jpg","credit_html":"","sort_order":2,"is_visible":1},{"id":3,"category":"Villa 01","title":"Villa 01 Bedroom","caption":"Double bed with warm curtains and bedside lamps","alt_text":"Villa 01 bedroom interior","image_url":"/images/property/villa-01-bedroom.jpg","credit_html":"","sort_order":3,"is_visible":1},{"id":4,"category":"Villa 01","title":"Villa 01 Dining & Doorway","caption":"Private entrance and seating in Villa 01","alt_text":"Villa 01 bedroom doorway","image_url":"/images/property/villa-01-bedroom-2.jpg","credit_html":"","sort_order":4,"is_visible":1},{"id":5,"category":"Villa 02","title":"Villa 02 Bedroom","caption":"Air-conditioned bedroom with mosquito net and daylight window","alt_text":"Villa 02 bedroom interior","image_url":"/images/property/villa-02-bedroom.jpg","credit_html":"","sort_order":5,"is_visible":1},{"id":6,"category":"Villa 02","title":"Villa 02 Veranda Table","caption":"Private outdoor veranda table outside the villa","alt_text":"Shaded veranda table","image_url":"/images/property/villa-veranda-table.jpg","credit_html":"","sort_order":6,"is_visible":1},{"id":7,"category":"Villa 01","title":"En-suite Bathroom","caption":"Tiled private bathroom with modern fittings","alt_text":"Private tiled bathroom","image_url":"/images/property/villa-bathroom.jpg","credit_html":"","sort_order":7,"is_visible":1},{"id":8,"category":"Outdoor Cabana","title":"Thatched Outdoor Cabana","caption":"Shaded A-frame garden cabana for staying guests","alt_text":"Thatched roof outdoor cabana in the garden","image_url":"/images/property/cabana-pavilion.jpg","credit_html":"","sort_order":8,"is_visible":1},{"id":9,"category":"Outdoor Cabana","title":"Cabana at Dusk","caption":"Evening lights in the outdoor garden cabana","alt_text":"Outdoor cabana lit with warm lights at dusk","image_url":"/images/property/cabana-evening.jpg","credit_html":"","sort_order":9,"is_visible":1},{"id":10,"category":"Outdoor Cabana","title":"Dining in the Cabana","caption":"Guests relaxing and dining inside the thatched cabana","alt_text":"Guest seated at table inside the thatched cabana","image_url":"/images/property/cabana-dining.jpg","credit_html":"","sort_order":10,"is_visible":1},{"id":11,"category":"Cookery Demonstrations","title":"Traditional Spice Grinding","caption":"Grinding fresh Sri Lankan spices on a traditional stone","alt_text":"Guest grinding spices on a traditional stone during cookery demonstration","image_url":"/images/property/cookery-spice-stone.jpg","credit_html":"","sort_order":11,"is_visible":1},{"id":12,"category":"Cookery Demonstrations","title":"Sri Lankan Cookery Experience","caption":"Hands-on preparation at the property kitchen","alt_text":"Traditional Sri Lankan cookery demonstration","image_url":"/images/property/cookery-demonstration.jpg","credit_html":"","sort_order":12,"is_visible":1},{"id":13,"category":"Food & Dining","title":"Sri Lankan Breakfast Spread","caption":"Fresh fruit, roti, eggs, and tea served on the veranda","alt_text":"Breakfast spread with fruit, tea, and local dishes","image_url":"/images/property/dining-breakfast-spread.jpg","credit_html":"","sort_order":13,"is_visible":1},{"id":14,"category":"Food & Dining","title":"Traditional Rice & Curry","caption":"Home-cooked Sri Lankan curry dishes served on site","alt_text":"Sri Lankan rice and curry meal","image_url":"/images/property/dining-sri-lankan-curry.jpg","credit_html":"","sort_order":14,"is_visible":1},{"id":15,"category":"Sigiriya & Surroundings","title":"Sigiriya Rock Fortress","caption":"View of Sigiriya Rock rising above the surrounding forest","alt_text":"Sigiriya Rock Fortress under blue sky","image_url":"/images/property/sigiriya-rock-fortress.jpg","credit_html":"","sort_order":15,"is_visible":1},{"id":16,"category":"Sigiriya & Surroundings","title":"Sigiriya Water Gardens","caption":"Pathway through the royal gardens toward Sigiriya Rock","alt_text":"Pathway leading toward Sigiriya Rock Fortress","image_url":"/images/property/sigiriya-water-gardens.jpg","credit_html":"","sort_order":16,"is_visible":1},{"id":17,"category":"Property & Gardens","title":"Villas & Front Lawn","caption":"Sunlit garden lawn in front of both private villas","alt_text":"Sunlit front lawn and exterior of both villas","image_url":"/images/property/villas-sunlit-lawn.jpg","credit_html":"","sort_order":17,"is_visible":1},{"id":18,"category":"Property & Gardens","title":"Garden Veranda & Plants","caption":"Potted plants and wooden seating along the villa veranda","alt_text":"Villa veranda with potted plants and wooden chairs","image_url":"/images/property/villa-veranda-plants.jpg","credit_html":"","sort_order":18,"is_visible":1},{"id":19,"category":"Property & Gardens","title":"Garden Gate View","caption":"View from the shaded veranda toward the garden entrance","alt_text":"Garden gate and driveway seen from villa veranda","image_url":"/images/property/property-garden-gate.jpg","credit_html":"","sort_order":19,"is_visible":1},{"id":20,"category":"Property & Gardens","title":"Host Nisha & Guests","caption":"Warm hospitality on the villa veranda in Kalapuraya","alt_text":"Hosts and guests smiling on the villa veranda","image_url":"/images/property/hosts-and-guests-veranda.jpg","credit_html":"","sort_order":20,"is_visible":1},{"id":21,"category":"Villa 01","title":"Villa Bedroom (Blue Runner)","caption":"Daylight bedroom with full-length curtains and double bed","alt_text":"Air-conditioned bedroom with blue bed runner and curtains","image_url":"/images/property/villa-bedroom-blue-runner.jpg","credit_html":"","sort_order":21,"is_visible":1},{"id":22,"category":"Outdoor Cabana","title":"Cabana & Garden Grounds","caption":"Wide view of the thatched outdoor cabana beside the villa garden","alt_text":"Wide garden view of the thatched outdoor cabana","image_url":"/images/property/cabana-garden-wide.jpg","credit_html":"","sort_order":22,"is_visible":1},{"id":23,"category":"Outdoor Cabana","title":"Breakfast in the Cabana","caption":"Fresh watermelon and breakfast served inside the shaded cabana","alt_text":"Guests enjoying fruit and breakfast inside the outdoor cabana","image_url":"/images/property/cabana-breakfast-guests.jpg","credit_html":"","sort_order":23,"is_visible":1},{"id":24,"category":"Food & Dining","title":"String Hoppers & Dhal Breakfast","caption":"Traditional Sri Lankan breakfast spread with string hoppers and dhal","alt_text":"Sri Lankan breakfast with string hoppers, dhal curry, and roti","image_url":"/images/property/dining-string-hoppers-spread.jpg","credit_html":"","sort_order":24,"is_visible":1},{"id":25,"category":"Food & Dining","title":"Clay-Pot Evening Feast","caption":"Traditional Sri Lankan dishes served in clay pots","alt_text":"Evening Sri Lankan meal served in traditional clay pots","image_url":"/images/property/dining-clay-pot-feast.jpg","credit_html":"","sort_order":25,"is_visible":1},{"id":26,"category":"Cookery Demonstrations","title":"Clay Hearth Cookery Session","caption":"Guests gathered around the traditional wood-fired hearth","alt_text":"Guests watching a traditional Sri Lankan cookery demonstration","image_url":"/images/property/cookery-hearth-guests.jpg","credit_html":"","sort_order":26,"is_visible":1},{"id":27,"category":"Sigiriya & Surroundings","title":"Mapagala Fortress Viewpoint","caption":"Scenic rock viewpoint overlooking the Sigiriya forest landscape","alt_text":"View of Sigiriya Rock Fortress across the forest canopy from Mapagala viewpoint","image_url":"/images/property/mapagala-fortress.jpg","credit_html":"","sort_order":27,"is_visible":1},{"id":28,"category":"Sigiriya & Surroundings","title":"Kayam Wewa Lake View","caption":"Pidurangala and Sigiriya Rock Fortress seen across Kayam Wewa","alt_text":"Calm blue waters of Kayam Wewa with Pidurangala and Sigiriya Rock in the distance","image_url":"/images/property/kayam-wewa.jpg","credit_html":"","sort_order":28,"is_visible":1},{"id":29,"category":"Sigiriya & Surroundings","title":"Pidurangala Rock","caption":"Aerial view of Pidurangala Rock with Sigiriya Rock Fortress in the distance","alt_text":"Aerial view of Pidurangala Rock rising above the green forest with Sigiriya Rock behind it","image_url":"/images/property/pidurangala-rock.jpg","credit_html":"","sort_order":29,"is_visible":1},{"id":30,"category":"Safari & Experiences","title":"Wildlife Safari Arrangement","caption":"Jeep safari viewing wild elephants in the Cultural Triangle near Sigiriya","alt_text":"Guests in a safari jeep photographing a wild elephant by a lake in Sri Lanka","image_url":"/images/property/safari-elephant-jeep.jpg","credit_html":"","sort_order":30,"is_visible":1}]}
+{
+  "settings": {
+    "property_name": "Sigiri Heaven Villa",
+    "address": "106/A Kalapuraya, Sigiriya, Sri Lanka",
+    "phone": "+94 76 916 7308",
+    "email": "reservations@sigiriheavenvilla.com",
+    "maps_url": "https://maps.app.goo.gl/wRv5DfML21RBdeH9A",
+    "booking_url": "https://www.booking.com/hotel/lk/sigiri-heaven-villa.html",
+    "google_rating": "4.9",
+    "google_review_count": "30",
+    "google_rating_checked": "2026-12",
+    "booking_mode": "request",
+    "check_in_time": "From 12:00 PM",
+    "check_out_time": "6:00 AM – 11:00 AM",
+    "timezone": "Asia/Colombo",
+    "cabana_note": "Available to staying guests to sit, unwind, and enjoy the outdoor setting. Reservation and dining service details confirmed by the host."
+  },
+  "villas": [
+    {
+      "id": 1,
+      "slug": "villa-01",
+      "name": "Villa 01",
+      "subtitle": "Private garden-view villa with air conditioning & veranda",
+      "description": "One of two private villas at Sigiri Heaven Villa in Kalapuraya, approx. 1.2 km from Sigiriya Rock Fortress. Air-conditioned and soundproofed with an extra-long double bed, private hot-shower bathroom, and shaded veranda.",
+      "max_occupancy": 2,
+      "bed_configuration": "Extra-long double bed",
+      "bathroom_details": "Private en-suite bathroom with hot shower, bidet & free toiletries",
+      "air_conditioning": "Air conditioning & soundproofing",
+      "outdoor_area": "Private veranda / terrace with garden view",
+      "facilities_json": "[\"Air conditioning\",\"Free WiFi\",\"Private bathroom with hot shower\",\"Veranda with garden view\",\"Refrigerator & electric kettle\",\"Work desk & seating area\",\"Free private parking\"]",
+      "nightly_rate": null,
+      "currency": "USD",
+      "rate_note": "Nightly rate confirmed upon enquiry",
+      "min_stay": 1,
+      "is_active": 1,
+      "sort_order": 1,
+      "updated_at": "2026-12-20 05:04:18",
+      "facilities": [
+        "Air conditioning",
+        "Free WiFi",
+        "Private bathroom with hot shower",
+        "Veranda with garden view",
+        "Refrigerator & electric kettle",
+        "Work desk & seating area",
+        "Free private parking"
+      ],
+      "images": [
+        {
+          "id": 1,
+          "villa_id": 1,
+          "image_url": "/images/property/villa-01-bedroom.jpg",
+          "alt_text": "Private double bedroom in Villa 01 with yellow bed runner and natural daylight",
+          "caption": "Villa 01 bedroom at Sigiriya’s Heaven Villa",
+          "is_primary": 1,
+          "sort_order": 1
+        },
+        {
+          "id": 2,
+          "villa_id": 1,
+          "image_url": "/images/property/villa-bathroom.jpg",
+          "alt_text": "Private en-suite bathroom in Villa 01",
+          "caption": "En-suite bathroom",
+          "is_primary": 0,
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "villa-02",
+      "name": "Villa 02",
+      "subtitle": "Private garden-view villa with air conditioning & veranda",
+      "description": "Our second standalone villa at Sigiriya’s Heaven Villa, offered separately from Villa 01. Features air conditioning, soundproofing, extra-long double bed, free WiFi, and a quiet garden-view veranda.",
+      "max_occupancy": 2,
+      "bed_configuration": "Extra-long double bed",
+      "bathroom_details": "Private en-suite bathroom with hot shower, bidet & free toiletries",
+      "air_conditioning": "Air conditioning & soundproofing",
+      "outdoor_area": "Private veranda / terrace with garden view",
+      "facilities_json": "[\"Air conditioning\",\"Free WiFi\",\"Private bathroom with hot shower\",\"Veranda with garden view\",\"Refrigerator & electric kettle\",\"Work desk & seating area\",\"Free private parking\"]",
+      "nightly_rate": null,
+      "currency": "USD",
+      "rate_note": "Nightly rate confirmed upon enquiry",
+      "min_stay": 1,
+      "is_active": 1,
+      "sort_order": 2,
+      "updated_at": "2026-12-20 05:04:18",
+      "facilities": [
+        "Air conditioning",
+        "Free WiFi",
+        "Private bathroom with hot shower",
+        "Veranda with garden view",
+        "Refrigerator & electric kettle",
+        "Work desk & seating area",
+        "Free private parking"
+      ],
+      "images": [
+        {
+          "id": 3,
+          "villa_id": 2,
+          "image_url": "/images/property/villa-02-bedroom.jpg",
+          "alt_text": "Private double bedroom in Villa 02 with red bed runner, mosquito net, and air conditioning",
+          "caption": "Villa 02 bedroom at Sigiriya’s Heaven Villa",
+          "is_primary": 1,
+          "sort_order": 1
+        },
+        {
+          "id": 4,
+          "villa_id": 2,
+          "image_url": "/images/property/villas-exterior-sunlit.jpg",
+          "alt_text": "Veranda seating outside the two private villas",
+          "caption": "Private veranda seating",
+          "is_primary": 0,
+          "sort_order": 2
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": 1,
+      "slug": "cookery-demonstration",
+      "name": "Sri Lankan Cookery Demonstration",
+      "category": "experience",
+      "description": "Hosted at the property. Experience traditional Sri Lankan food preparation, local ingredients, and cooking traditions. Availability, group size, and pricing are confirmed by the property.",
+      "price": null,
+      "is_price_confirmed": 0,
+      "is_request_only": 1,
+      "is_enabled": 1,
+      "advance_notice": "Request in advance during booking",
+      "internal_notes": "",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "slug": "safari-arrangement",
+      "name": "Safari Arrangement",
+      "category": "experience",
+      "description": "The property team can coordinate safari transport and local operator arrangements in the region, subject to availability and confirmation.",
+      "price": null,
+      "is_price_confirmed": 0,
+      "is_request_only": 1,
+      "is_enabled": 1,
+      "advance_notice": "Advance request recommended",
+      "internal_notes": "",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "slug": "breakfast",
+      "name": "Breakfast at the Property",
+      "category": "dining",
+      "description": "Prepared by arrangement. Guests are encouraged to share dietary requirements and preferred breakfast timings in advance.",
+      "price": null,
+      "is_price_confirmed": 0,
+      "is_request_only": 1,
+      "is_enabled": 1,
+      "advance_notice": "By prior arrangement",
+      "internal_notes": "",
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "slug": "lunch",
+      "name": "Lunch at the Property",
+      "category": "dining",
+      "description": "Available on request when communicated in advance so ingredients can be prepared fresh.",
+      "price": null,
+      "is_price_confirmed": 0,
+      "is_request_only": 1,
+      "is_enabled": 1,
+      "advance_notice": "Advance notice required",
+      "internal_notes": "",
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "slug": "dinner",
+      "name": "Dinner at the Property",
+      "category": "dining",
+      "description": "Traditional Sri Lankan dinner arranged on request. Menu and pricing are confirmed directly by the property.",
+      "price": null,
+      "is_price_confirmed": 0,
+      "is_request_only": 1,
+      "is_enabled": 1,
+      "advance_notice": "Advance notice required",
+      "internal_notes": "",
+      "sort_order": 5
+    }
+  ],
+  "restaurants": [
+    {
+      "id": 1,
+      "name": "Sigiriya’s Heaven Villa Restaurant & Cabana",
+      "cuisine": "Sri Lankan, Asian, Indian & Chinese",
+      "distance_note": "On-site at the property",
+      "arrangement_type": "Breakfast, lunch, dinner & high tea by arrangement",
+      "description": "Family-friendly on-site restaurant and outdoor cabana dining serving local Sri Lankan, Asian, Indian, and Chinese cuisines, prepared fresh to order.",
+      "image_url": "/images/property/dining-sri-lankan-curry.jpg",
+      "is_enabled": 1,
+      "sort_order": 1
+    }
+  ],
+  "attractions": [
+    {
+      "id": 1,
+      "slug": "sigiriya-rock-fortress",
+      "name": "Sigiriya Rock Fortress",
+      "category": "Heritage Landmark",
+      "summary": "The 5th-century citadel and palace complex rising above the surrounding forest, known for its water gardens, frescoes, Lion’s Paws terrace, and panoramic summit.",
+      "visitor_notes": "Begin early in the morning to avoid midday heat and allow ample time for the gardens and climb.",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Sigiriya+Rock+Fortress+Sri+Lanka",
+      "distance_note": "Approx. 1.2 km (0.7 miles) from the property",
+      "image_url": "/images/property/sigiriya-rock-fortress.jpg",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "slug": "pidurangala-rock",
+      "name": "Pidurangala Rock",
+      "category": "Viewpoint & Temple",
+      "summary": "The neighbouring rock formation north of Sigiriya, visited at sunrise and sunset for its direct view facing Sigiriya Rock Fortress.",
+      "visitor_notes": "Passes through an active Buddhist temple; modest attire, sturdy footwear for the rugged upper boulders, and respectful conduct are required.",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Pidurangala+Rock+Sigiriya+Sri+Lanka",
+      "distance_note": "Walking route & exact distance to be confirmed with host",
+      "image_url": "/images/property/pidurangala-rock.jpg",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "slug": "mapagala-fortress",
+      "name": "Mapagala Fortress",
+      "category": "Archaeological Site & Sunset",
+      "summary": "Ancient cyclopean stone walls set in a quieter part of the Sigiriya landscape, valued by travellers looking for a calm sunset viewpoint away from the busiest paths.",
+      "visitor_notes": "Confirm current access and sunset conditions with the property team before setting out.",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Mapagala+Fortress+Sigiriya+Sri+Lanka",
+      "distance_note": "Local access route confirmed on arrival",
+      "image_url": "/images/property/mapagala-fortress.jpg",
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "slug": "kayam-wewa-lakes",
+      "name": "Kayam Wewa & Nearby Lakes",
+      "category": "Lakes & Village Landscape",
+      "summary": "Quiet irrigation tanks and waterholes around Sigiriya where village life, birdlife, and reflections of the surrounding forest create a peaceful setting for photography.",
+      "visitor_notes": "Observe any wildlife from a safe, respectful distance. Local spelling and pin can be confirmed with the host.",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Sigiriya+Wewa+Sri+Lanka",
+      "distance_note": "Local directions provided by the villa",
+      "image_url": "/images/property/kayam-wewa.jpg",
+      "sort_order": 4
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "quote": "“The sweetest and kindest woman!”",
+      "attribution": "Guest review mentioning host Nisha",
+      "platform": "Booking.com",
+      "source_url": "https://www.booking.com/hotel/lk/sigiri-heaven-villa.html",
+      "reviewer_name": "",
+      "display_order": 1,
+      "is_enabled": 1
+    },
+    {
+      "id": 2,
+      "quote": "“The food on site is absolutely delicious!”",
+      "attribution": "Guest review",
+      "platform": "Booking.com",
+      "source_url": "https://www.booking.com/hotel/lk/sigiri-heaven-villa.html",
+      "reviewer_name": "",
+      "display_order": 2,
+      "is_enabled": 1
+    },
+    {
+      "id": 3,
+      "quote": "“A lovely little guesthouse in a peaceful area”",
+      "attribution": "Guest review",
+      "platform": "Booking.com",
+      "source_url": "https://www.booking.com/hotel/lk/sigiri-heaven-villa.html",
+      "reviewer_name": "",
+      "display_order": 3,
+      "is_enabled": 1
+    }
+  ],
+  "gallery": [
+    {
+      "id": 1,
+      "category": "Property & Gardens",
+      "title": "Two Private Villas Exterior",
+      "caption": "Sunlit garden view of both private villas and verandas",
+      "alt_text": "Exterior of the two private villas with shaded verandas",
+      "image_url": "/images/property/villas-exterior-sunlit.jpg",
+      "credit_html": "",
+      "sort_order": 1,
+      "is_visible": 1
+    },
+    {
+      "id": 2,
+      "category": "Property & Gardens",
+      "title": "Property Entrance",
+      "caption": "Sigiri Heaven Villa entrance gate in Kalapuraya",
+      "alt_text": "Entrance sign at Sigiri Heaven Villa",
+      "image_url": "/images/property/property-entrance-sign.jpg",
+      "credit_html": "",
+      "sort_order": 2,
+      "is_visible": 1
+    },
+    {
+      "id": 3,
+      "category": "Villa 01",
+      "title": "Villa 01 Bedroom",
+      "caption": "Double bed with warm curtains and bedside lamps",
+      "alt_text": "Villa 01 bedroom interior",
+      "image_url": "/images/property/villa-01-bedroom.jpg",
+      "credit_html": "",
+      "sort_order": 3,
+      "is_visible": 1
+    },
+    {
+      "id": 4,
+      "category": "Villa 01",
+      "title": "Villa 01 Dining & Doorway",
+      "caption": "Private entrance and seating in Villa 01",
+      "alt_text": "Villa 01 bedroom doorway",
+      "image_url": "/images/property/villa-01-bedroom-2.jpg",
+      "credit_html": "",
+      "sort_order": 4,
+      "is_visible": 1
+    },
+    {
+      "id": 5,
+      "category": "Villa 02",
+      "title": "Villa 02 Bedroom",
+      "caption": "Air-conditioned bedroom with mosquito net and daylight window",
+      "alt_text": "Villa 02 bedroom interior",
+      "image_url": "/images/property/villa-02-bedroom.jpg",
+      "credit_html": "",
+      "sort_order": 5,
+      "is_visible": 1
+    },
+    {
+      "id": 6,
+      "category": "Villa 02",
+      "title": "Villa 02 Veranda Table",
+      "caption": "Private outdoor veranda table outside the villa",
+      "alt_text": "Shaded veranda table",
+      "image_url": "/images/property/villa-veranda-table.jpg",
+      "credit_html": "",
+      "sort_order": 6,
+      "is_visible": 1
+    },
+    {
+      "id": 7,
+      "category": "Villa 01",
+      "title": "En-suite Bathroom",
+      "caption": "Tiled private bathroom with modern fittings",
+      "alt_text": "Private tiled bathroom",
+      "image_url": "/images/property/villa-bathroom.jpg",
+      "credit_html": "",
+      "sort_order": 7,
+      "is_visible": 1
+    },
+    {
+      "id": 8,
+      "category": "Outdoor Cabana",
+      "title": "Thatched Outdoor Cabana",
+      "caption": "Shaded A-frame garden cabana for staying guests",
+      "alt_text": "Thatched roof outdoor cabana in the garden",
+      "image_url": "/images/property/cabana-pavilion.jpg",
+      "credit_html": "",
+      "sort_order": 8,
+      "is_visible": 1
+    },
+    {
+      "id": 9,
+      "category": "Outdoor Cabana",
+      "title": "Cabana at Dusk",
+      "caption": "Evening lights in the outdoor garden cabana",
+      "alt_text": "Outdoor cabana lit with warm lights at dusk",
+      "image_url": "/images/property/cabana-evening.jpg",
+      "credit_html": "",
+      "sort_order": 9,
+      "is_visible": 1
+    },
+    {
+      "id": 10,
+      "category": "Outdoor Cabana",
+      "title": "Dining in the Cabana",
+      "caption": "Guests relaxing and dining inside the thatched cabana",
+      "alt_text": "Guest seated at table inside the thatched cabana",
+      "image_url": "/images/property/cabana-dining.jpg",
+      "credit_html": "",
+      "sort_order": 10,
+      "is_visible": 1
+    },
+    {
+      "id": 11,
+      "category": "Cookery Demonstrations",
+      "title": "Traditional Spice Grinding",
+      "caption": "Grinding fresh Sri Lankan spices on a traditional stone",
+      "alt_text": "Guest grinding spices on a traditional stone during cookery demonstration",
+      "image_url": "/images/property/cookery-spice-stone.jpg",
+      "credit_html": "",
+      "sort_order": 11,
+      "is_visible": 1
+    },
+    {
+      "id": 12,
+      "category": "Cookery Demonstrations",
+      "title": "Sri Lankan Cookery Experience",
+      "caption": "Hands-on preparation at the property kitchen",
+      "alt_text": "Traditional Sri Lankan cookery demonstration",
+      "image_url": "/images/property/cookery-demonstration.jpg",
+      "credit_html": "",
+      "sort_order": 12,
+      "is_visible": 1
+    },
+    {
+      "id": 13,
+      "category": "Food & Dining",
+      "title": "Sri Lankan Breakfast Spread",
+      "caption": "Fresh fruit, roti, eggs, and tea served on the veranda",
+      "alt_text": "Breakfast spread with fruit, tea, and local dishes",
+      "image_url": "/images/property/dining-breakfast-spread.jpg",
+      "credit_html": "",
+      "sort_order": 13,
+      "is_visible": 1
+    },
+    {
+      "id": 14,
+      "category": "Food & Dining",
+      "title": "Traditional Rice & Curry",
+      "caption": "Home-cooked Sri Lankan curry dishes served on site",
+      "alt_text": "Sri Lankan rice and curry meal",
+      "image_url": "/images/property/dining-sri-lankan-curry.jpg",
+      "credit_html": "",
+      "sort_order": 14,
+      "is_visible": 1
+    },
+    {
+      "id": 15,
+      "category": "Sigiriya & Surroundings",
+      "title": "Sigiriya Rock Fortress",
+      "caption": "View of Sigiriya Rock rising above the surrounding forest",
+      "alt_text": "Sigiriya Rock Fortress under blue sky",
+      "image_url": "/images/property/sigiriya-rock-fortress.jpg",
+      "credit_html": "",
+      "sort_order": 15,
+      "is_visible": 1
+    },
+    {
+      "id": 16,
+      "category": "Sigiriya & Surroundings",
+      "title": "Sigiriya Water Gardens",
+      "caption": "Pathway through the royal gardens toward Sigiriya Rock",
+      "alt_text": "Pathway leading toward Sigiriya Rock Fortress",
+      "image_url": "/images/property/sigiriya-water-gardens.jpg",
+      "credit_html": "",
+      "sort_order": 16,
+      "is_visible": 1
+    },
+    {
+      "id": 17,
+      "category": "Property & Gardens",
+      "title": "Villas & Front Lawn",
+      "caption": "Sunlit garden lawn in front of both private villas",
+      "alt_text": "Sunlit front lawn and exterior of both villas",
+      "image_url": "/images/property/villas-sunlit-lawn.jpg",
+      "credit_html": "",
+      "sort_order": 17,
+      "is_visible": 1
+    },
+    {
+      "id": 18,
+      "category": "Property & Gardens",
+      "title": "Garden Veranda & Plants",
+      "caption": "Potted plants and wooden seating along the villa veranda",
+      "alt_text": "Villa veranda with potted plants and wooden chairs",
+      "image_url": "/images/property/villa-veranda-plants.jpg",
+      "credit_html": "",
+      "sort_order": 18,
+      "is_visible": 1
+    },
+    {
+      "id": 19,
+      "category": "Property & Gardens",
+      "title": "Garden Gate View",
+      "caption": "View from the shaded veranda toward the garden entrance",
+      "alt_text": "Garden gate and driveway seen from villa veranda",
+      "image_url": "/images/property/property-garden-gate.jpg",
+      "credit_html": "",
+      "sort_order": 19,
+      "is_visible": 1
+    },
+    {
+      "id": 20,
+      "category": "Property & Gardens",
+      "title": "Host Nisha & Guests",
+      "caption": "Warm hospitality on the villa veranda in Kalapuraya",
+      "alt_text": "Hosts and guests smiling on the villa veranda",
+      "image_url": "/images/property/hosts-and-guests-veranda.jpg",
+      "credit_html": "",
+      "sort_order": 20,
+      "is_visible": 1
+    },
+    {
+      "id": 21,
+      "category": "Villa 01",
+      "title": "Villa Bedroom (Blue Runner)",
+      "caption": "Daylight bedroom with full-length curtains and double bed",
+      "alt_text": "Air-conditioned bedroom with blue bed runner and curtains",
+      "image_url": "/images/property/villa-bedroom-blue-runner.jpg",
+      "credit_html": "",
+      "sort_order": 21,
+      "is_visible": 1
+    },
+    {
+      "id": 22,
+      "category": "Outdoor Cabana",
+      "title": "Cabana & Garden Grounds",
+      "caption": "Wide view of the thatched outdoor cabana beside the villa garden",
+      "alt_text": "Wide garden view of the thatched outdoor cabana",
+      "image_url": "/images/property/cabana-garden-wide.jpg",
+      "credit_html": "",
+      "sort_order": 22,
+      "is_visible": 1
+    },
+    {
+      "id": 23,
+      "category": "Outdoor Cabana",
+      "title": "Breakfast in the Cabana",
+      "caption": "Fresh watermelon and breakfast served inside the shaded cabana",
+      "alt_text": "Guests enjoying fruit and breakfast inside the outdoor cabana",
+      "image_url": "/images/property/cabana-breakfast-guests.jpg",
+      "credit_html": "",
+      "sort_order": 23,
+      "is_visible": 1
+    },
+    {
+      "id": 24,
+      "category": "Food & Dining",
+      "title": "String Hoppers & Dhal Breakfast",
+      "caption": "Traditional Sri Lankan breakfast spread with string hoppers and dhal",
+      "alt_text": "Sri Lankan breakfast with string hoppers, dhal curry, and roti",
+      "image_url": "/images/property/dining-string-hoppers-spread.jpg",
+      "credit_html": "",
+      "sort_order": 24,
+      "is_visible": 1
+    },
+    {
+      "id": 25,
+      "category": "Food & Dining",
+      "title": "Clay-Pot Evening Feast",
+      "caption": "Traditional Sri Lankan dishes served in clay pots",
+      "alt_text": "Evening Sri Lankan meal served in traditional clay pots",
+      "image_url": "/images/property/dining-clay-pot-feast.jpg",
+      "credit_html": "",
+      "sort_order": 25,
+      "is_visible": 1
+    },
+    {
+      "id": 26,
+      "category": "Cookery Demonstrations",
+      "title": "Clay Hearth Cookery Session",
+      "caption": "Guests gathered around the traditional wood-fired hearth",
+      "alt_text": "Guests watching a traditional Sri Lankan cookery demonstration",
+      "image_url": "/images/property/cookery-hearth-guests.jpg",
+      "credit_html": "",
+      "sort_order": 26,
+      "is_visible": 1
+    },
+    {
+      "id": 27,
+      "category": "Sigiriya & Surroundings",
+      "title": "Mapagala Fortress Viewpoint",
+      "caption": "Scenic rock viewpoint overlooking the Sigiriya forest landscape",
+      "alt_text": "View of Sigiriya Rock Fortress across the forest canopy from Mapagala viewpoint",
+      "image_url": "/images/property/mapagala-fortress.jpg",
+      "credit_html": "",
+      "sort_order": 27,
+      "is_visible": 1
+    },
+    {
+      "id": 28,
+      "category": "Sigiriya & Surroundings",
+      "title": "Kayam Wewa Lake View",
+      "caption": "Pidurangala and Sigiriya Rock Fortress seen across Kayam Wewa",
+      "alt_text": "Calm blue waters of Kayam Wewa with Pidurangala and Sigiriya Rock in the distance",
+      "image_url": "/images/property/kayam-wewa.jpg",
+      "credit_html": "",
+      "sort_order": 28,
+      "is_visible": 1
+    },
+    {
+      "id": 29,
+      "category": "Sigiriya & Surroundings",
+      "title": "Pidurangala Rock",
+      "caption": "Aerial view of Pidurangala Rock with Sigiriya Rock Fortress in the distance",
+      "alt_text": "Aerial view of Pidurangala Rock rising above the green forest with Sigiriya Rock behind it",
+      "image_url": "/images/property/pidurangala-rock.jpg",
+      "credit_html": "",
+      "sort_order": 29,
+      "is_visible": 1
+    },
+    {
+      "id": 30,
+      "category": "Safari & Experiences",
+      "title": "Wildlife Safari Arrangement",
+      "caption": "Jeep safari viewing wild elephants in the Cultural Triangle near Sigiriya",
+      "alt_text": "Guests in a safari jeep photographing a wild elephant by a lake in Sri Lanka",
+      "image_url": "/images/property/safari-elephant-jeep.jpg",
+      "credit_html": "",
+      "sort_order": 30,
+      "is_visible": 1
+    },
+    {
+      "category": "Villas",
+      "title": "Fresh Towels & Vanity Shelf",
+      "caption": "Villas · Private Bathroom",
+      "alt_text": "Rolled white towels, toiletries, and mirror shelf in the villa bathroom",
+      "image_url": "/images/property/villa-bathroom-towels-shelf.jpg"
+    },
+    {
+      "category": "Villas",
+      "title": "Private Hot-Water Rain Shower",
+      "caption": "Villas · Private Bathroom",
+      "alt_text": "Stainless steel rain shower column in the private villa bathroom",
+      "image_url": "/images/property/villa-bathroom-rain-shower.jpg"
+    },
+    {
+      "category": "Villas",
+      "title": "Private Villa Bathroom",
+      "caption": "Villas · Private Bathroom",
+      "alt_text": "Modern private bathroom with decorative tilework at Sigiri Heaven Villa",
+      "image_url": "/images/property/villa-bathroom-interior-2.jpg"
+    },
+    {
+      "category": "Villas",
+      "title": "Bathroom Sink & Mirror Vanity",
+      "caption": "Villas · Private Bathroom",
+      "alt_text": "Private villa bathroom washbasin, mirror shelf, and fresh towels",
+      "image_url": "/images/property/villa-bathroom-sink-vanity.jpg"
+    }
+  ]
+}
