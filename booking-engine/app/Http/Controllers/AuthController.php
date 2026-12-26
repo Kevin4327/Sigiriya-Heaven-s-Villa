@@ -8,6 +8,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -145,6 +147,73 @@ class AuthController extends Controller
 
         return $this->completeLogin($request, $user)
             ->with('recovery_codes', $recovery['plain']);
+    }
+
+    public function sendEmailCode(Request $request): RedirectResponse
+    {
+        $user = $this->pendingUser($request);
+        if (! $user) {
+            return redirect()->route('login')->withErrors(['email' => 'Session expired. Please sign in again.']);
+        }
+
+        $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        $request->session()->put([
+            '2fa_email_otp_hash' => Hash::make($code),
+            '2fa_email_otp_expires' => now()->addMinutes(10)->timestamp,
+        ]);
+
+        try {
+            Mail::raw(
+                "Your Sigiri Heaven Villa admin sign-in verification code is: {$code}\n\nThis code expires in 10 minutes. If you did not try to sign in, you can ignore this email.",
+                function ($message) use ($user) {
+                    $message->to($user->email)
+                        ->subject('Sigiri Heaven Villa — Sign-In Verification Code');
+                }
+            );
+        } catch (\Throwable $e) {
+            return back()->withErrors(['code' => 'Unable to send verification email right now. Please try again or use your authenticator app.']);
+        }
+
+        return redirect()->route('two-factor.email')
+            ->with('status', "We sent a 6-digit verification code to {$user->email}.");
+    }
+
+    public function showEmailCodeForm(Request $request): View|RedirectResponse
+    {
+        $user = $this->pendingUser($request);
+        if (! $user) {
+            return redirect()->route('login')->withErrors(['email' => 'Please sign in first.']);
+        }
+
+        return view('auth.two-factor-email', compact('user'));
+    }
+
+    public function verifyEmailCode(Request $request): RedirectResponse
+    {
+        $user = $this->pendingUser($request);
+        if (! $user) {
+            return redirect()->route('login')->withErrors(['email' => 'Session expired. Please sign in again.']);
+        }
+
+        $data = $request->validate([
+            'code' => ['required', 'string', 'max:12'],
+        ]);
+
+        $clean = preg_replace('/\D/', '', $data['code']);
+        $hash = $request->session()->get('2fa_email_otp_hash');
+        $expires = (int) $request->session()->get('2fa_email_otp_expires', 0);
+
+        if (! $hash || now()->timestamp > $expires) {
+            return back()->withErrors(['code' => 'Verification code expired. Please click "Resend code".']);
+        }
+
+        if (strlen($clean) !== 6 || ! Hash::check($clean, $hash)) {
+            return back()->withErrors(['code' => 'Invalid 6-digit verification code.']);
+        }
+
+        $request->session()->forget(['2fa_email_otp_hash', '2fa_email_otp_expires']);
+
+        return $this->completeLogin($request, $user);
     }
 
     public function logout(Request $request): RedirectResponse

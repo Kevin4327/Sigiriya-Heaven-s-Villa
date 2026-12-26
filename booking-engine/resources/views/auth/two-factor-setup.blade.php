@@ -14,8 +14,8 @@
             <img src="/logo.png" alt="Sigiri Heaven Villa" class="h-9 w-9 rounded-lg object-contain">
             <span class="rounded-md bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-700">2FA SETUP REQUIRED</span>
         </div>
-        <h1 class="mt-4 text-xl font-semibold text-slate-900">Protect Your Admin Account</h1>
-        <p class="mt-1 text-sm text-slate-500">Scan this QR code with Google Authenticator, Authy, or Microsoft Authenticator, then enter the 6-digit code below.</p>
+        <h1 class="mt-4 text-xl font-semibold text-slate-900">Verify Your Sign-In</h1>
+        <p class="mt-1 text-sm text-slate-500">Choose how you'd like to verify your account ({{ $user->email }}).</p>
     </div>
 
     <div class="card p-6 space-y-5">
@@ -25,6 +25,22 @@
             </div>
         @endif
 
+        <div class="rounded-lg border border-brand-200 bg-brand-50/50 p-4 space-y-2.5">
+            <div class="text-xs font-semibold uppercase tracking-wide text-brand-700">Option 1 · Email Verification Code</div>
+            <p class="text-xs text-slate-600">Don't want to use an authenticator app? We can email a 6-digit one-time code to <strong>{{ $user->email }}</strong>.</p>
+            <form method="POST" action="{{ route('two-factor.email.send') }}">
+                @csrf
+                <button type="submit" class="btn-secondary w-full">Send 6-Digit Code to Email</button>
+            </form>
+        </div>
+
+        <div class="relative flex items-center">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="mx-3 shrink text-xs text-slate-400">or set up 2FA app</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+
+        <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Option 2 · Authenticator App (2FA)</div>
         <div class="flex flex-col items-center gap-3 rounded-lg border border-slate-200 bg-white p-4">
             <img
                 src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;data={{ urlencode($otpAuthUri) }}"

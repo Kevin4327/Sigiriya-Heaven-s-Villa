@@ -34,6 +34,17 @@
             <button type="submit" class="btn-primary w-full">Verify &amp; Sign In</button>
         </form>
 
+        <div class="relative flex items-center">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="mx-3 shrink text-xs text-slate-400">or</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+
+        <form method="POST" action="{{ route('two-factor.email.send') }}">
+            @csrf
+            <button type="submit" class="btn-secondary w-full">Send 6-Digit Code to Email Instead</button>
+        </form>
+
         <div class="text-center">
             <a href="{{ route('login') }}" class="text-xs text-slate-500 hover:text-slate-800">&larr; Back to sign in</a>
         </div>

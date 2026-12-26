@@ -25,6 +25,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/two-factor-challenge', [AuthController::class, 'verifyTwoFactorChallenge'])->name('two-factor.challenge.post');
     Route::get('/two-factor-setup', [AuthController::class, 'showTwoFactorSetup'])->name('two-factor.setup');
     Route::post('/two-factor-setup', [AuthController::class, 'confirmTwoFactorSetup'])->name('two-factor.setup.post');
+    Route::post('/two-factor-email-send', [AuthController::class, 'sendEmailCode'])->name('two-factor.email.send');
+    Route::get('/two-factor-email', [AuthController::class, 'showEmailCodeForm'])->name('two-factor.email');
+    Route::post('/two-factor-email', [AuthController::class, 'verifyEmailCode'])->name('two-factor.email.post');
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
