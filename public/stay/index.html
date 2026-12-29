@@ -73,12 +73,13 @@
             <h2 class="opens">Villa 01</h2>
             <p class="standfirst" style="margin-top: var(--space-md);">A standalone private villa in Kalapuraya, designed as a quiet base for couples or small families.</p>
             <dl class="fact-list" style="margin-top: var(--space-lg);">
-              <dt>Official name</dt><dd>Villa 01 (Pending owner confirmation)</dd>
-              <dt>Maximum occupancy</dt><dd>Confirm with property</dd>
-              <dt>Bed configuration</dt><dd>Confirm with property</dd>
-              <dt>Bathroom details</dt><dd>Confirm with property</dd>
-              <dt>Air conditioning</dt><dd>Confirm with property</dd>
-              <dt>Nightly rate</dt><dd><span data-price-slug="villa-01">Confirmed upon enquiry</span></dd>
+              <dt>Villa name</dt><dd>Villa 01 (Private Standalone Villa)</dd>
+              <dt>Maximum occupancy</dt><dd>2 adults (with optional child)</dd>
+              <dt>Bed configuration</dt><dd>Extra-long double bed</dd>
+              <dt>Bathroom details</dt><dd>Private en-suite bathroom with hot shower, bidet &amp; free toiletries</dd>
+              <dt>Climate &amp; comfort</dt><dd>Air conditioning, soundproofing, free WiFi, veranda, fridge &amp; kettle</dd>
+              <dt>Check-in / out</dt><dd>Check-in from 11:00 AM · Check-out by 10:00 AM</dd>
+              <dt>Nightly rate</dt><dd><span data-price-slug="villa-01">$45 / night (Breakfast included) · $42 / night (Room only)</span></dd>
             </dl>
             <div style="margin-top: var(--space-lg);">
               <a class="btn btn--primary" href="/book/?villa=villa-01">Check Availability for Villa 01</a>
@@ -99,12 +100,13 @@
             <h2 class="opens">Villa 02</h2>
             <p class="standfirst" style="margin-top: var(--space-md);">Our second independent villa, offered separately so each booking enjoys private space and garden access.</p>
             <dl class="fact-list" style="margin-top: var(--space-lg);">
-              <dt>Official name</dt><dd>Villa 02 (Pending owner confirmation)</dd>
-              <dt>Maximum occupancy</dt><dd>Confirm with property</dd>
-              <dt>Bed configuration</dt><dd>Confirm with property</dd>
-              <dt>Bathroom details</dt><dd>Confirm with property</dd>
-              <dt>Air conditioning</dt><dd>Confirm with property</dd>
-              <dt>Nightly rate</dt><dd><span data-price-slug="villa-02">Confirmed upon enquiry</span></dd>
+              <dt>Villa name</dt><dd>Villa 02 (Private Standalone Villa)</dd>
+              <dt>Maximum occupancy</dt><dd>2 adults (with optional child)</dd>
+              <dt>Bed configuration</dt><dd>Extra-long double bed</dd>
+              <dt>Bathroom details</dt><dd>Private en-suite bathroom with hot shower, bidet &amp; free toiletries</dd>
+              <dt>Climate &amp; comfort</dt><dd>Air conditioning, soundproofing, free WiFi, veranda, fridge &amp; kettle</dd>
+              <dt>Check-in / out</dt><dd>Check-in from 11:00 AM · Check-out by 10:00 AM</dd>
+              <dt>Nightly rate</dt><dd><span data-price-slug="villa-02">$45 / night (Breakfast included) · $42 / night (Room only)</span></dd>
             </dl>
             <div style="margin-top: var(--space-lg);">
               <a class="btn btn--primary" href="/book/?villa=villa-02">Check Availability for Villa 02</a>
@@ -194,7 +196,7 @@
               <h2 class="opens">${escapeHtml(v.name)}</h2>
               <p class="standfirst" style="margin-top: var(--space-md);">${escapeHtml(v.description)}</p>
               <dl class="fact-list" style="margin-top: var(--space-lg);">
-                <dt>${escapeHtml(t('Maximum occupancy'))}</dt><dd>${v.max_occupancy ? `${escapeHtml(v.max_occupancy)} guests` : escapeHtml(t('Confirm with property'))}</dd>
+                <dt>${escapeHtml(t('Maximum occupancy'))}</dt><dd>${v.max_occupancy ? `${escapeHtml(v.max_occupancy)} guests` : '2 guests'}</dd>
                 <dt>${escapeHtml(t('Bed configuration'))}</dt><dd>${escapeHtml(v.bed_configuration)}</dd>
                 <dt>${escapeHtml(t('Bathroom details'))}</dt><dd>${escapeHtml(v.bathroom_details)}</dd>
                 <dt>${escapeHtml(t('Air conditioning'))}</dt><dd>${escapeHtml(v.air_conditioning)}</dd>

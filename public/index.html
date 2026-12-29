@@ -28,20 +28,93 @@
     "@graph": [
       {
         "@type": "LodgingBusiness",
+        "@id": "https://sigiriheavenvilla.com/#lodging",
         "name": "Sigiri Heaven Villa",
+        "url": "https://sigiriheavenvilla.com/",
+        "image": "https://sigiriheavenvilla.com/images/property/villas-exterior-wide.jpg",
+        "description": "Two private air-conditioned villas in Kalapuraya, Sigiriya, approximately 1.2 km from Sigiriya Rock Fortress, with Sri Lankan cookery demonstrations, safari arrangements, and an outdoor garden cabana.",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "106/A Kalapuraya",
           "addressLocality": "Sigiriya",
           "addressCountry": "LK"
         },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 7.946047,
+          "longitude": 80.759325
+        },
         "telephone": "+94 76 916 7308",
-        "hasMap": "https://maps.app.goo.gl/wRv5DfML21RBdeH9A"
+        "email": "reservations@sigiriheavenvilla.com",
+        "checkinTime": "11:00",
+        "checkoutTime": "10:00",
+        "priceRange": "$42 - $45",
+        "hasMap": "https://maps.app.goo.gl/wRv5DfML21RBdeH9A",
+        "sameAs": [
+          "https://www.booking.com/hotel/lk/sigiri-heaven-villa.html",
+          "https://maps.app.goo.gl/wRv5DfML21RBdeH9A"
+        ]
       },
       {
         "@type": "WebSite",
+        "@id": "https://sigiriheavenvilla.com/#website",
         "name": "Sigiri Heaven Villa",
-        "url": "https://sigiriheavenvilla.com/"
+        "url": "https://sigiriheavenvilla.com/",
+        "publisher": { "@id": "https://sigiriheavenvilla.com/#lodging" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sigiriheavenvilla.com/#webpage",
+        "url": "https://sigiriheavenvilla.com/",
+        "name": "Sigiri Heaven Villa | Stay in Sigiriya, Sri Lanka",
+        "isPartOf": { "@id": "https://sigiriheavenvilla.com/#website" },
+        "about": { "@id": "https://sigiriheavenvilla.com/#lodging" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sigiriheavenvilla.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How far is Sigiri Heaven Villa from Sigiriya Lion Rock?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sigiri Heaven Villa is located at 106/A Kalapuraya, Sigiriya, approximately 1.2 km from Sigiriya Rock Fortress."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the check-in and check-out times?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check-in is from 11:00 AM and check-out is by 10:00 AM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the nightly villa rate and is breakfast included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Villa 01 and Villa 02 are $45 USD per night with daily breakfast included, or $42 USD per night room-only (LKR equivalent pricing is also available)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are Villa 01 and Villa 02 booked separately?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Each villa is reserved individually as a standalone private accommodation with air conditioning, soundproofing, hot-shower bathroom, and a garden-view veranda."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can we arrange a Sri Lankan cookery demonstration or wildlife safari?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Traditional wood-fired Sri Lankan cookery demonstrations hosted at the property and local wildlife safari arrangements can be requested during direct booking."
+            }
+          }
+        ]
       }
     ]
   }
@@ -300,6 +373,37 @@
               <blockquote class="review-quote" style="margin: 0;">“A lovely little guesthouse in a peaceful area”</blockquote>
               <p class="photo-caption">Guest review, <a href="https://www.booking.com/hotel/lk/sigiri-heaven-villa.html" target="_blank" rel="noopener noreferrer">Booking.com</a></p>
             </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__title">
+            <h2 id="faq-heading">Guest Questions &amp; Quick Facts</h2>
+          </div>
+          <div class="section-head__lead">
+            <p class="standfirst">Direct answers on location, villa privacy, breakfast rates, check-in times, and local experiences.</p>
+          </div>
+        </div>
+        <div class="grid-2" style="gap: var(--space-lg);">
+          <div class="well">
+            <h3>How far is the villa from Sigiriya Rock?</h3>
+            <p style="margin-top: var(--space-xs);">Sigiri Heaven Villa is at 106/A Kalapuraya, Sigiriya, approximately 1.2 km from Sigiriya Rock Fortress. See our <a href="/explore-sigiriya/">Explore Sigiriya guide</a> for Pidurangala Rock, Mapagala Fortress, and Kayam Wewa.</p>
+          </div>
+          <div class="well">
+            <h3>What are check-in and check-out times?</h3>
+            <p style="margin-top: var(--space-xs);">Check-in is from 11:00 AM and check-out is by 10:00 AM. You can note your estimated arrival time when submitting a <a href="/book/">direct booking request</a>.</p>
+          </div>
+          <div class="well">
+            <h3>What is the nightly rate with or without breakfast?</h3>
+            <p style="margin-top: var(--space-xs);">Each villa is $45 USD per night with daily breakfast included, or $42 USD per night room-only (LKR equivalent pricing can be toggled in the header).</p>
+          </div>
+          <div class="well">
+            <h3>Are the villas private, and can we book cookery or safaris?</h3>
+            <p style="margin-top: var(--space-xs);">Yes — <a href="/stay/">Villa 01 and Villa 02</a> are reserved separately. You can also add a <a href="/cookery/">Sri Lankan cookery demonstration</a>, <a href="/experiences/">wildlife safari</a>, or <a href="/cabana/">outdoor cabana dining</a>.</p>
           </div>
         </div>
       </div>
